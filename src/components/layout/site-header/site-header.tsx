@@ -21,7 +21,7 @@ export function SiteHeader() {
       </div>
 
       {/* Branding */}
-      <div className="flex justify-center px-4 py-2 md:py-6">
+      <div className="flex justify-center px-4 py-2 md:py-6 2xl:pt-0">
         {/* <- centered */}
         <Link
           href={routes.home}

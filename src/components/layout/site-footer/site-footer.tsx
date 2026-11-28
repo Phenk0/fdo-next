@@ -22,7 +22,7 @@ export function SiteFooter() {
               alt=""
               width={88}
               height={88}
-              className="size-22 object-contain"
+              className="size-22 object-contain transition-transform duration-300 hover:scale-105"
             />
             <p className="font-semibold">{siteConfig.name.short}</p>
           </Link>
@@ -39,7 +39,7 @@ export function SiteFooter() {
               alt=""
               width={88}
               height={88}
-              className="size-23 object-contain"
+              className="size-23 object-contain transition-transform duration-300 hover:scale-105"
             />
             <p className="text-sm text-primary-foreground/80 font-semibold">
               {siteConfig.university.long}

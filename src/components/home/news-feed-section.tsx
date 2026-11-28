@@ -8,31 +8,31 @@ import { getHomeNews } from "@/features/news/queries/get-home-news";
 import { NewsCard } from "@/components/home/news-card";
 import { Button } from "@/components/ui/button";
 import { scrollbarStyles } from "@/lib/styles/scrollbar";
+import { LucideArrowRight } from "lucide-react";
+import { SectionHeading } from "@/components/shared/section-heading";
 
-export async function NewsSection() {
+export async function NewsFeedSection() {
   const news = await getHomeNews();
 
   if (news.length === 0) return null;
 
   return (
-    <section aria-labelledby="home-news-title" className="space-y-4">
-      <header className="flex items-center justify-between gap-3">
-        <h2 id="home-news-title" className="text-2xl font-bold">
-          Новини факультету
-        </h2>
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={
-            <Link
-              href={routes.news.archive}
-              // className="shrink-0 text-sm font-medium text-primary hover:underline"
-            >
-              Усі новини →
-            </Link>
-          }
-        />
-      </header>
+    <section aria-labelledby="home-news-title" className="space-y-5">
+      <SectionHeading
+        id="home-news-title"
+        title="Новини факультету"
+        action={
+          <Button
+            variant="secondary"
+            nativeButton={false}
+            render={
+              <Link href={routes.news.archive}>
+                Усі новини <LucideArrowRight className="size-4" />
+              </Link>
+            }
+          />
+        }
+      />
 
       {/* Large articles: one normally, two from xl */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">

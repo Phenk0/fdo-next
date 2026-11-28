@@ -36,13 +36,14 @@ export function FooterSocials() {
               variant="link"
               size="icon"
               nativeButton={false}
+              // className="object-cover"
               render={
                 <Image
                   src={icon}
                   alt=""
                   width={22}
                   height={22}
-                  className="size-10 object-contain"
+                  className="size-10 object-contain transition-transform duration-300 hover:scale-105"
                 />
               }
             />

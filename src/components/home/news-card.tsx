@@ -57,7 +57,8 @@ export function NewsCard({
             src={image.url}
             alt={image.alt ?? news.title ?? ""}
             fill
-            unoptimized
+            loading="eager"
+            // unoptimized
             sizes={featured ? "(min-width: 1280px) 50vw, 100vw" : "40vw"}
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -102,6 +103,7 @@ export function NewsCard({
       <Link
         href={routes.news.article(news.slug)}
         className="group block space-y-2"
+        prefetch={featured}
       >
         {cardContent}
       </Link>

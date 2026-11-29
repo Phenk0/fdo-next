@@ -18,12 +18,14 @@ const imageGallerySchema = z.object({
 const pdfSchema = z.object({
   type: z.literal("pdf"),
   url: z.url(),
+  preview: z.url().optional(),
   title: z.string().optional(),
 });
 
 const videoBlockSchema = z.object({
   type: z.literal("video"),
   url: z.url(),
+  preview: z.url().optional(),
   title: z.string().optional(),
 });
 

@@ -1,11 +1,13 @@
-import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import Image from "next/image";
 
 import {
   type NewsContent,
   newsContentSchema,
 } from "@/features/news/schemas/news-content.schema";
+import { NewsImageGallery } from "@/features/news/components/news-image-gallery";
+import { Suspense } from "react";
 
 type Props = {
   content: NewsContent;
@@ -28,7 +30,7 @@ export function NewsContent({ content }: Props) {
         switch (block.type) {
           case "paragraph":
             return (
-              <div key={index} className="leading-relaxed">
+              <div key={index} className="leading-relaxed text-justify">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {block.text}
                 </ReactMarkdown>
@@ -37,23 +39,9 @@ export function NewsContent({ content }: Props) {
 
           case "imageGallery":
             return (
-              <div
-                key={index}
-                className="grid grid-cols-1 gap-4 sm:grid-cols-2"
-              >
-                {block.images.map((image, imageIndex) => (
-                  <figure key={`${image.url}-${imageIndex}`}>
-                    <Image
-                      src={image.url}
-                      alt={image.alt ?? ""}
-                      width={1200}
-                      height={800}
-                      unoptimized
-                      className="h-auto w-full rounded-lg object-contain"
-                    />
-                  </figure>
-                ))}
-              </div>
+              <Suspense key={index}>
+                <NewsImageGallery images={block.images} />
+              </Suspense>
             );
 
           case "pdf":

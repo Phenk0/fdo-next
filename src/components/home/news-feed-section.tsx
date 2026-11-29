@@ -71,7 +71,7 @@ export async function NewsFeedSection() {
       {news.length > 2 && (
         <div
           className={cn(
-            "hidden xl:flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3",
+            "hidden snap-x snap-mandatory gap-3 overflow-x-auto pb-3 xl:flex",
             scrollbarStyles,
           )}
         >

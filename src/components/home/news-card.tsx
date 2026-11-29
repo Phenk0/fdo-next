@@ -4,7 +4,7 @@ import { routes } from "@/config/routes";
 import { cn } from "@/lib/utils";
 import { newsContentSchema } from "@/features/news/schemas/news-content.schema";
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
+import { FileText, ImageIcon, Video } from "lucide-react";
 import { getDate } from "@/lib/get-date";
 
 type NewsItem = Awaited<ReturnType<typeof getHomeNews>>[number];
@@ -40,6 +40,13 @@ export function NewsCard({
 
   const image = blocks.find((block) => block.type === "imageGallery")
     ?.images[0];
+  const pdf = blocks.find((block) => block.type === "pdf");
+  const video = blocks.find((block) => block.type === "video");
+
+  const previewUrl = image?.url ?? pdf?.preview ?? video?.preview;
+  const previewAlt =
+    image?.alt ?? pdf?.title ?? video?.title ?? news.title ?? "";
+
   const description = getPlainText(
     blocks.find((block) => block.type === "paragraph")?.text ?? "",
   );
@@ -52,19 +59,25 @@ export function NewsCard({
           featured ? "aspect-16/7" : "aspect-16/9",
         )}
       >
-        {image ? (
+        {previewUrl ? (
           <Image
-            src={image.url}
-            alt={image.alt ?? news.title ?? ""}
+            src={previewUrl}
+            alt={previewAlt}
             fill
             loading="eager"
-            // unoptimized
+            unoptimized
             sizes={featured ? "(min-width: 1280px) 50vw, 100vw" : "40vw"}
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="flex size-full items-center justify-center">
-            <ImageIcon className="size-8 text-muted-foreground" />
+            {pdf ? (
+              <FileText className="size-8 text-muted-foreground" /> // <- added
+            ) : video ? (
+              <Video className="size-8 text-muted-foreground" /> // <- added
+            ) : (
+              <ImageIcon className="size-8 text-muted-foreground" />
+            )}
           </div>
         )}
       </div>

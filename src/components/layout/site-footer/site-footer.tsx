@@ -15,14 +15,14 @@ export function SiteFooter() {
           <Link
             href="/"
             aria-label={siteConfig.name.short}
-            className="shrink-0 flex items-center gap-4"
+            className="shrink-0 flex items-center gap-4 group"
           >
             <Image
               src={siteConfig.logo}
               alt=""
               width={88}
               height={88}
-              className="size-22 object-contain transition-transform duration-300 hover:scale-105"
+              className="size-22 object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <p className="font-semibold">{siteConfig.name.short}</p>
           </Link>
@@ -32,14 +32,14 @@ export function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={siteConfig.university.long}
-            className="shrink-0 flex items-center gap-4"
+            className="shrink-0 flex items-center gap-4 group"
           >
             <Image
               src={siteConfig.university.logo}
               alt=""
               width={88}
               height={88}
-              className="size-23 object-contain transition-transform duration-300 hover:scale-105"
+              className="size-23 object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <p className="text-sm text-primary-foreground/80 font-semibold">
               {siteConfig.university.long}

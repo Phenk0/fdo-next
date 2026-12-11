@@ -6,6 +6,8 @@ import { getDate } from "@/lib/get-date";
 import { getNewsBySlug } from "@/features/news/queries/get-news-by-slug";
 import { NewsContent } from "./news-content";
 import type { NewsContent as NewsContentType } from "@/features/news/schemas/news-content.schema";
+import { NewsTags } from "@/features/news/components/news-tags";
+
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -48,6 +50,8 @@ export async function NewsArticle({ params }: Props) {
           {getDate(news.createdAt)}
         </time>
       </header>
+
+      <NewsTags tags={news.tags} />
 
       <NewsContent content={news.content as NewsContentType} />
 

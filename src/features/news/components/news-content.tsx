@@ -7,6 +7,7 @@ import {
 } from "@/features/news/schemas/news-content.schema";
 import { NewsImageGallery } from "@/features/news/components/news-image-gallery";
 import { Suspense } from "react";
+import { markdownComponents } from "@/features/news/components/markdown-components";
 
 type Props = {
   content: NewsContent;
@@ -30,7 +31,10 @@ export function NewsContent({ content }: Props) {
           case "paragraph":
             return (
               <div key={index} className="leading-relaxed text-justify">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={markdownComponents}
+                >
                   {block.text}
                 </ReactMarkdown>
               </div>

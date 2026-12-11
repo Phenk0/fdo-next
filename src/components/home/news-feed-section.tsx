@@ -5,7 +5,7 @@ import Link from "next/link";
 import { routes } from "@/config/routes";
 import { cn } from "@/lib/utils";
 import { getHomeNews } from "@/features/news/queries/get-home-news";
-import { NewsCard } from "@/components/home/news-card";
+import { NewsCard } from "@/features/news/components/news-card";
 import { Button } from "@/components/ui/button";
 import { scrollbarStyles } from "@/lib/styles/scrollbar";
 import { LucideArrowRight } from "lucide-react";
@@ -26,7 +26,7 @@ export async function NewsFeedSection() {
             variant="secondary"
             nativeButton={false}
             render={
-              <Link href={routes.news.archive}>
+              <Link href={routes.news.index}>
                 Усі новини <LucideArrowRight className="size-4" />
               </Link>
             }

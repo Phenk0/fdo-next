@@ -5,6 +5,7 @@ export const newsFilterOptions = [
   { value: NewsTag.guest_lecture, label: "Гостьові лекції" },
   { value: NewsTag.practices, label: "Практики" },
   { value: NewsTag.academic_mobility, label: "Академічна мобільність" },
+  { value: NewsTag.extracurricular, label: "Позанавчальна робота" },
 ] as const;
 
 export const publicNewsTags = newsFilterOptions.map((option) => option.value);

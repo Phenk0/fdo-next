@@ -8,7 +8,7 @@ import { YouTubeEmbed } from "@/components/shared/media/youtube-embed";
 export function AsideContent() {
   return (
     <div className="space-y-4">
-      <AsideCard title="АРХІВ НОВИН" titleLink={routes.news.archive} />
+      <AsideCard title="АРХІВ НОВИН" titleLink={routes.news.index} />
 
       <AsideCard
         title="ВСЕУКРАЇНСЬКИЙ КОНКУРС НАУКОВИХ РОБІТ ДЛЯ СТУДЕНТСЬКОЇ МОЛОДІ «ЗДОРОВА

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
-  BookOpen,
-  FlaskConical,
-  Users,
-  UserRound,
+  LucideArrowUpRight,
+  LucideBookOpen,
+  LucideFlaskConical,
+  LucideUsers,
+  LucideUserRound,
 } from "lucide-react";
 
 import { routes } from "@/config/routes";
@@ -15,25 +15,25 @@ const exploreItems = [
     title: "Освітня діяльність",
     description: "Освітні програми, спеціальності та навчання.",
     href: routes.discipline.index,
-    icon: BookOpen,
+    icon: LucideBookOpen,
   },
   {
     title: "Наукова діяльність",
     description: "Дослідження, наукові проєкти та публікації.",
     href: routes.science.index,
-    icon: FlaskConical,
+    icon: LucideFlaskConical,
   },
   {
     title: "Студентське життя",
     description: "Ініціативи, події, спорт і самоврядування.",
     href: routes.student.index,
-    icon: Users,
+    icon: LucideUsers,
   },
   {
     title: "Наша команда",
     description: "Викладачі, кафедри та науково-педагогічний колектив.",
     href: routes.about.departments.index,
-    icon: UserRound,
+    icon: LucideUserRound,
   },
 ];
 
@@ -57,7 +57,7 @@ export function ExploreSection() {
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-semibold leading-snug">{title}</h3>
 
-                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                <LucideArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
               </div>
 
               <p className="text-sm leading-relaxed text-muted-foreground">

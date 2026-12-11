@@ -5,7 +5,6 @@ export const routes = {
 
   news: {
     index: "/news",
-    archive: "/news-archive",
     article: (slug: string) => `/news/${slug}`,
   },
 
@@ -33,7 +32,7 @@ export const routes = {
 
   discipline: {
     index: "/discipline",
-    guestLectures: "/discipline/guest-lectures",
+    guestLectures: "/news?tags=guest_lecture",
     educationalSchedule: "/discipline/educational-schedule",
     examination: {
       index: "/discipline/examination",
@@ -49,10 +48,10 @@ export const routes = {
     selectiveOk: "/discipline/selective-ok",
     dual: "/discipline/dual",
     nonFormalEducation: "/discipline/non-formal-education",
-    academicMobility: "/discipline/academic-mobility",
+    academicMobility: "/news?tags=academic_mobility",
     practices: {
       index: "/discipline/practices",
-      news: "/discipline/practices/news",
+      news: "/news?tags=practices",
       programs: "/discipline/practices/programs",
       agreements: "/discipline/practices/agreements",
     },
@@ -93,7 +92,7 @@ export const routes = {
     index: "/student",
     localGovernment: "/student/local-government",
     starostat: "/student/starostat",
-    extracurricular: "/student/extracurricular",
+    extracurricular: "/news?tags=extracurricular",
     rating: "/student/rating",
     science: "/student/science",
     sportsElite: "/student/sports-elite",

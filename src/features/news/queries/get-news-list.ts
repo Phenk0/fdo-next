@@ -13,9 +13,11 @@ export async function getNewsList({ tags, page = 1 }: GetNewsListParams = {}) {
 
   const where = {
     status: NewsStatus.PUBLISHED,
-    ...(tags?.length && {
-      tags: { hasSome: tags },
-    }),
+    ...(tags?.length
+      ? {
+          tags: { hasSome: tags },
+        }
+      : {}),
   };
 
   const [items, total] = await Promise.all([

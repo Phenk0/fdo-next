@@ -4,7 +4,11 @@ import { routes } from "@/config/routes";
 import { cn } from "@/lib/utils";
 import { newsContentSchema } from "@/features/news/schemas/news-content.schema";
 import Image from "next/image";
-import { FileText, ImageIcon, Video } from "lucide-react";
+import {
+  LucideFileText,
+  ImageIcon as LucideImageIcon,
+  LucideVideo,
+} from "lucide-react";
 import { getDate } from "@/lib/get-date";
 
 type NewsItem = Awaited<ReturnType<typeof getHomeNews>>[number];
@@ -72,11 +76,11 @@ export function NewsCard({
         ) : (
           <div className="flex size-full items-center justify-center">
             {pdf ? (
-              <FileText className="size-8 text-muted-foreground" /> // <- added
+              <LucideFileText className="size-8 text-muted-foreground" /> // <- added
             ) : video ? (
-              <Video className="size-8 text-muted-foreground" /> // <- added
+              <LucideVideo className="size-8 text-muted-foreground" /> // <- added
             ) : (
-              <ImageIcon className="size-8 text-muted-foreground" />
+              <LucideImageIcon className="size-8 text-muted-foreground" />
             )}
           </div>
         )}

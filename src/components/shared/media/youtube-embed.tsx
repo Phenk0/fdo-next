@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play } from "lucide-react";
+import { LucidePlay } from "lucide-react";
 
 type YouTubeEmbedProps = {
   videoId: string;
@@ -40,7 +40,7 @@ export function YouTubeEmbed({ videoId, title, poster }: YouTubeEmbedProps) {
           }
         >
           <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110">
-            <Play className="size-7 fill-current" />
+            <LucidePlay className="size-7 fill-current" />
           </span>
         </button>
       )}

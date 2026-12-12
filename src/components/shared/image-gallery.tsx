@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Maximize, Minimize } from "lucide-react";
+import {
+  LucideChevronLeft,
+  LucideChevronRight,
+  LucideMaximize,
+  LucideMinimize,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +20,7 @@ type Props = {
   images: ImageItem[];
 };
 
-export function NewsImageGallery({ images }: Props) {
+export function ImageGallery({ images }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -163,7 +168,7 @@ export function NewsImageGallery({ images }: Props) {
                 aria-label="Попереднє зображення"
                 className="shadow shadow-primary/20"
               >
-                <ChevronLeft className="size-5" />
+                <LucideChevronLeft className="size-5" />
               </Button>
             </div>
 
@@ -174,7 +179,7 @@ export function NewsImageGallery({ images }: Props) {
                 aria-label="Наступне зображення"
                 className="shadow shadow-primary/20"
               >
-                <ChevronRight className="size-5" />
+                <LucideChevronRight className="size-5" />
               </Button>
             </div>
           </>
@@ -190,9 +195,9 @@ export function NewsImageGallery({ images }: Props) {
           className="absolute right-2 top-2 shadow shadow-secondary-foreground/10"
         >
           {isFullscreen ? (
-            <Minimize className="size-5" />
+            <LucideMinimize className="size-5" />
           ) : (
-            <Maximize className="size-5" />
+            <LucideMaximize className="size-5" />
           )}
         </Button>
       </div>

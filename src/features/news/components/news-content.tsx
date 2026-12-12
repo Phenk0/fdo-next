@@ -5,9 +5,10 @@ import {
   type NewsContent,
   newsContentSchema,
 } from "@/features/news/schemas/news-content.schema";
-import { NewsImageGallery } from "@/features/news/components/news-image-gallery";
+import { ImageGallery } from "@/components/shared/image-gallery";
 import { Suspense } from "react";
 import { markdownComponents } from "@/features/news/components/markdown-components";
+import { PdfDocument } from "@/components/shared/pdf-document";
 
 type Props = {
   content: NewsContent;
@@ -43,27 +44,17 @@ export function NewsContent({ content }: Props) {
           case "imageGallery":
             return (
               <Suspense key={index}>
-                <NewsImageGallery images={block.images} />
+                <ImageGallery images={block.images} />
               </Suspense>
             );
 
           case "pdf":
             return (
-              <section key={index} className="space-y-3">
-                <iframe
-                  src={block.url}
-                  title={block.title ?? "PDF документ"}
-                  className="h-[70vh] min-h-100 w-full rounded-lg border"
-                />
-                <a
-                  href={block.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-primary hover:underline"
-                >
-                  {block.title ?? "Відкрити PDF документ"}
-                </a>
-              </section>
+              <PdfDocument
+                key={index}
+                url={block.url}
+                title={block.title ?? "Відкрити PDF документ"}
+              />
             );
 
           case "video":

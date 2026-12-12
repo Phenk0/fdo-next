@@ -9,11 +9,11 @@ export const siteConfig = {
   email: "dfdo@gnpu.edu.ua",
   youtube:
     "https://www.youtube.com/@%D0%A4%D0%94%D0%9E%D0%93%D0%9D%D0%9F%D0%A3",
-  youtubeLogo: "/images/Youtube_White.svg",
+  youtubeLogo: "/social-logos/Youtube_White.svg",
   instagram: "https://www.instagram.com/do_gnpu/",
-  instagramLogo: "/images/Instagram_White.svg",
+  instagramLogo: "/social-logos/Instagram_White.svg",
   facebook: "https://www.facebook.com/groups/311879512960732",
-  facebookLogo: "/images/Facebook_White.svg",
+  facebookLogo: "/social-logos/Facebook_White.svg",
   motto:
     "Vivat Academia! Vivant professores! Vivat membrum quodlibet! Vivant membra quaelibet! Semper sint in flore!",
   university: {

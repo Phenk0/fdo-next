@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, ExternalLink } from "lucide-react";
+import { LucideChevronRight, LucideExternalLink } from "lucide-react";
 import type { NavigationItem } from "@/config/navigation";
 import { useNavigation } from "./navigation-provider";
 import { cn } from "@/lib/utils";
@@ -64,7 +64,7 @@ export function NavigationItemRow({ item }: { item: NavigationItem }) {
             onClick={closeMenu}
             className="flex items-center gap-2 rounded-md px-4 py-2 text-base text-primary-foreground "
           >
-            {item.title} <ExternalLink className="size-4 shrink-0" />
+            {item.title} <LucideExternalLink className="size-4 shrink-0" />
           </a>
         ) : (
           <Link
@@ -85,7 +85,7 @@ export function NavigationItemRow({ item }: { item: NavigationItem }) {
             onClick={toggleExpanded}
             className="mr-2 rounded-md p-2 text-primary-foreground hover:bg-primary-foreground/10"
           >
-            <ChevronRight
+            <LucideChevronRight
               className={cn(
                 "size-5 transition-transform duration-200",
                 isExpanded ? "rotate-90" : "",

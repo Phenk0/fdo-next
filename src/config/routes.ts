@@ -13,9 +13,9 @@ export const routes = {
     departments: {
       index: "/about/departments",
       department: (department: Department) =>
-        `/about/departments/${department}`,
+        `/about/departments/${department.toLowerCase()}`,
       employee: (department: Department, slug: string) =>
-        `/about/departments/${department}/${slug}`,
+        `/about/departments/${department.toLowerCase()}/${slug}`,
     },
     deanery: "/about/deanery",
     academicCouncilPersonnel: "academic-council-personnel",

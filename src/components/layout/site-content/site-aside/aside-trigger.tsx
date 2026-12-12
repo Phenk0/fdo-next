@@ -1,6 +1,6 @@
 "use client";
 
-import { PanelRight } from "lucide-react";
+import { LucidePanelRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAside } from "./aside-provider";
 
@@ -16,7 +16,7 @@ export function AsideTrigger() {
       onClick={openAside}
       className="md:hidden"
     >
-      <PanelRight className="size-5" />
+      <LucidePanelRight className="size-5" />
     </Button>
   );
 }

@@ -9,7 +9,7 @@ import {
   ImageIcon as LucideImageIcon,
   LucideVideo,
 } from "lucide-react";
-import { getDate } from "@/lib/get-date";
+import { NewsDate } from "@/features/news/components/news-date";
 
 type NewsItem = Awaited<ReturnType<typeof getHomeNews>>[number];
 
@@ -87,12 +87,10 @@ export function NewsCard({
       </div>
 
       <div className="space-y-1.5">
-        <time
-          dateTime={news.createdAt.toISOString()}
+        <NewsDate
+          date={news.createdAt}
           className="text-xs text-muted-foreground"
-        >
-          {getDate(news.createdAt)}
-        </time>
+        />
 
         {news.title && (
           <h3

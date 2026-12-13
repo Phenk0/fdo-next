@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 
 import { routes } from "@/config/routes";
-import { getDate } from "@/lib/get-date";
 import { getNewsBySlug } from "@/features/news/queries/get-news-by-slug";
 import { NewsContent } from "./news-content";
 import type { NewsContent as NewsContentType } from "@/features/news/schemas/news-content.schema";
 import { NewsTags } from "@/features/news/components/news-tags";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { NewsDate } from "@/features/news/components/news-date";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -33,12 +33,11 @@ export async function NewsArticle({ params }: Props) {
             {news.title}
           </h1>
         )}
-        <time
-          dateTime={news.createdAt.toISOString()}
+
+        <NewsDate
+          date={news.createdAt}
           className="text-sm text-muted-foreground"
-        >
-          Опубліковано: {getDate(news.createdAt)}
-        </time>
+        />
       </header>
 
       <NewsTags tags={news.tags} />

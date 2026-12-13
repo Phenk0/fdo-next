@@ -23,9 +23,6 @@ export const metadata: Metadata = {
   },
   description:
     "Офіційний сайт факультету дошкільної освіти ГНПУ ім. О.Довженка",
-  icons: {
-    icon: "/favicon.webp",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

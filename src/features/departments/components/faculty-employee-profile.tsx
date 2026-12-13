@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { getFacultyEmployee } from "@/features/departments/queries/get-faculty-employee";
-import { PdfDocument } from "@/components/shared/pdf-document";
+import { PdfDocument } from "@/components/shared/media/pdf-document";
 import { LucideExternalLink } from "lucide-react";
-import { ImageGallery } from "@/components/shared/image-gallery";
+import { ImageGallery } from "@/components/shared/media/image-gallery";
 import { AcademicProfiles } from "@/features/departments/components/academic-profiles";
 import Image from "next/image";
 

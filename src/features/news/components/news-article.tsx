@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { routes } from "@/config/routes";
@@ -7,6 +6,7 @@ import { getNewsBySlug } from "@/features/news/queries/get-news-by-slug";
 import { NewsContent } from "./news-content";
 import type { NewsContent as NewsContentType } from "@/features/news/schemas/news-content.schema";
 import { NewsTags } from "@/features/news/components/news-tags";
+import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -19,22 +19,13 @@ export async function NewsArticle({ params }: Props) {
   if (!news) notFound();
 
   return (
-    <article className="mx-auto w-full max-w-4xl space-y-8">
-      <nav aria-label="Хлібні крихти" className="text-sm text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link href={routes.home} className="hover:text-primary">
-              Головна
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link href={routes.news.index} className="hover:text-primary">
-              Новини факультету
-            </Link>
-          </li>
-        </ol>
-      </nav>
+    <article className="mx-auto w-full max-w-4xl space-y-4 lg:space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: "Головна", href: routes.home },
+          { label: "Новини факультету", href: routes.news.index },
+        ]}
+      />
 
       <header className="space-y-4">
         {news.title && (
@@ -42,12 +33,11 @@ export async function NewsArticle({ params }: Props) {
             {news.title}
           </h1>
         )}
-
         <time
           dateTime={news.createdAt.toISOString()}
           className="text-sm text-muted-foreground"
         >
-          {getDate(news.createdAt)}
+          Опубліковано: {getDate(news.createdAt)}
         </time>
       </header>
 

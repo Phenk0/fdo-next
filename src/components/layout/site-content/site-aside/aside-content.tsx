@@ -67,21 +67,25 @@ export function AsideContent() {
         >
           Розклад занять
         </AsideExternalLink>
+
         <AsideInternalLink href={routes.discipline.guestLectures}>
           Гостьові лекції
         </AsideInternalLink>
+
         <AsideExternalLink
           href="https://gnpu.edu.ua/universytet/struktura-universytetu/psyhologichna-sluzhba/"
           title="Психологічна служба"
         >
           Психологічна служба
         </AsideExternalLink>
+
         <AsideExternalLink
           href="https://docs.google.com/forms/d/e/1FAIpQLSek371v8bKmhriKwdigW9AFpr_-LPdH-t0n1NYK18pKH4WJ7A/viewform?usp=header"
           title="Скринька довіри"
         >
           Скринька довіри
         </AsideExternalLink>
+
         <AsideInternalLink href={routes.emergency}>
           Алгоритм дій у надзвичайних ситуаціях
         </AsideInternalLink>

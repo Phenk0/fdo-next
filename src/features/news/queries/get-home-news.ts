@@ -1,11 +1,15 @@
-"use server";
-
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { NewsStatus, NewsTag } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 
-const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-
 export async function getHomeNews() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("news", "news:home");
+
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+
   const where = {
     status: NewsStatus.PUBLISHED,
     tags: { has: NewsTag.news },

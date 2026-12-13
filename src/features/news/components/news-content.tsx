@@ -5,10 +5,10 @@ import {
   type NewsContent,
   newsContentSchema,
 } from "@/features/news/schemas/news-content.schema";
-import { ImageGallery } from "@/components/shared/image-gallery";
+import { ImageGallery } from "@/components/shared/media/image-gallery";
 import { Suspense } from "react";
 import { markdownComponents } from "@/features/news/components/markdown-components";
-import { PdfDocument } from "@/components/shared/pdf-document";
+import { PdfDocument } from "@/components/shared/media/pdf-document";
 
 type Props = {
   content: NewsContent;
@@ -26,7 +26,7 @@ export function NewsContent({ content }: Props) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 lg:space-y-8">
       {result.data.map((block, index) => {
         switch (block.type) {
           case "paragraph":

@@ -1,7 +1,9 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { NewsStatus, NewsTag } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 
-const PAGE_SIZE = 12; // <- publications per page
+const PAGE_SIZE = 12;
 
 type GetNewsListParams = {
   tags?: NewsTag[];
@@ -9,6 +11,10 @@ type GetNewsListParams = {
 };
 
 export async function getNewsList({ tags, page = 1 }: GetNewsListParams = {}) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("news", "news:list");
+
   const currentPage = Math.max(1, page);
 
   const where = {

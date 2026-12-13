@@ -1,6 +1,6 @@
 "use client";
 
-import { LucideCheck, LucideLink } from "lucide-react";
+import { LucideArrowUpRight, LucideMapPinCheckInside } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ export function AsideCardTitleLink({
     <Link
       href={titleLink}
       className={cn(
-        "flex justify-between hover:underline underline-offset-4",
+        "flex justify-between hover:underline underline-offset-4 group",
         isActive
           ? "font-bold text-primary-foreground underline underline-offset-4"
           : "hover:text-primary-foreground",
@@ -30,9 +30,9 @@ export function AsideCardTitleLink({
     >
       {title}
       {isActive ? (
-        <LucideCheck className="ml-1 size-5 inline-block" />
+        <LucideMapPinCheckInside className="ml-1 size-5 inline-block" />
       ) : (
-        <LucideLink className="ml-1 size-5 inline-block" />
+        <LucideArrowUpRight className="ml-1 size-5 inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       )}
     </Link>
   );

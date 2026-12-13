@@ -5,7 +5,7 @@ import { NewsStatus } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 
 export async function getNewsBySlug(slug: string) {
-  "use cache";
+  "use cache: remote";
   cacheLife("max");
   cacheTag("news", `news:article:${slug}`);
 

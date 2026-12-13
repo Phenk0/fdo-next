@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react"; // <- Changed
-import { format, formatRelative, isAfter, subDays } from "date-fns";
+import { formatRelative, isAfter, subDays } from "date-fns";
 import { uk } from "date-fns/locale";
 import { getDate } from "@/lib/get-date";
 

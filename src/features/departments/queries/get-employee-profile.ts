@@ -1,8 +1,17 @@
 import "server-only";
 import type { Department } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
+import { cacheLife, cacheTag } from "next/cache";
 
-export async function getFacultyEmployee(department: Department, slug: string) {
+export async function getEmployeeProfile(department: Department, slug: string) {
+  "use cache: remote";
+  cacheLife("max");
+  cacheTag(
+    "employees",
+    `employees:department:${department}`,
+    `employees:profile:${department}:${slug}`,
+  );
+
   return prisma.facultyProfile.findFirst({
     where: {
       department,

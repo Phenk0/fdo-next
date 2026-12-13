@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getFacultyEmployee } from "@/features/departments/queries/get-faculty-employee";
+import { getEmployeeProfile } from "@/features/departments/queries/get-employee-profile";
 import { PdfDocument } from "@/components/shared/media/pdf-document";
 import { LucideExternalLink } from "lucide-react";
 import { ImageGallery } from "@/components/shared/media/image-gallery";
@@ -27,12 +27,12 @@ function InfoSection({ title, items }: InfoSectionProps) {
 }
 
 type Props = {
-  department: Parameters<typeof getFacultyEmployee>[0];
+  department: Parameters<typeof getEmployeeProfile>[0];
   slug: string;
 };
 
 export async function FacultyEmployeeProfile({ department, slug }: Props) {
-  const profile = await getFacultyEmployee(department, slug);
+  const profile = await getEmployeeProfile(department, slug);
 
   if (!profile) notFound();
 

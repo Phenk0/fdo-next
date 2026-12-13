@@ -11,7 +11,7 @@ type GetNewsListParams = {
 };
 
 export async function getNewsList({ tags, page = 1 }: GetNewsListParams = {}) {
-  "use cache";
+  "use cache: remote";
   cacheLife("max");
   cacheTag("news", "news:list");
 

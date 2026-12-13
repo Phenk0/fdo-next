@@ -4,7 +4,7 @@ import { NewsStatus, NewsTag } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 
 export async function getHomeNews() {
-  "use cache";
+  "use cache: remote";
   cacheLife("max");
   cacheTag("news", "news:home");
 

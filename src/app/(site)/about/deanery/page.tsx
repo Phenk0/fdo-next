@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { DeaneryContent } from "@/features/deanery/components/deanery-content";
+import { PageHeading } from "@/components/shared/page-heading";
+import { PageContainer } from "@/components/shared/page-container";
 
 export default function DeaneryPage() {
   return (
-    <main className="space-y-10">
-      <h1 className="text-3xl font-bold">Деканат факультету</h1>
+    <PageContainer>
+      <PageHeading title="Деканат факультету" />
 
       <Suspense
         fallback={
@@ -13,6 +15,6 @@ export default function DeaneryPage() {
       >
         <DeaneryContent />
       </Suspense>
-    </main>
+    </PageContainer>
   );
 }

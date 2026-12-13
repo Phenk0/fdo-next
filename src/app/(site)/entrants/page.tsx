@@ -1,3 +1,6 @@
+import { redirect } from "next/navigation";
+import { routes } from "@/config/routes";
+
 export default function EntrantsPage() {
-  return <div></div>;
+  redirect(routes.entrants.introduction);
 }

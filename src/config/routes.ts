@@ -18,7 +18,7 @@ export const routes = {
         `/about/departments/${department.toLowerCase()}/${slug}`,
     },
     deanery: "/about/deanery",
-    academicCouncilPersonnel: "academic-council-personnel",
+    academicCouncil: "/about/academic-council",
     regulations: "/about/regulations",
     stakeholders: {
       index: "/about/stakeholders",

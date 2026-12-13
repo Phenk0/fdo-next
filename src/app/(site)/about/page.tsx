@@ -1,13 +1,72 @@
-import { LucideExternalLink } from "lucide-react";
 import Image from "next/image";
+import {
+  LucideBookOpen,
+  LucideBuilding2,
+  LucideCompass,
+  LucideDumbbell,
+  LucideExternalLink,
+  LucideGraduationCap,
+  LucideLandmark,
+  LucideUsers,
+} from "lucide-react";
+import { PageContainer } from "@/components/shared/page-container";
+import { PageHeading } from "@/components/shared/page-heading";
+import { routes } from "@/config/routes";
+import { BranchLinks } from "@/components/shared/branch-links";
+
+const branchItems = [
+  {
+    title: "Деканат",
+    description: "Керівництво факультету та адміністративний склад.",
+    href: routes.about.deanery,
+    icon: LucideBuilding2,
+  },
+  {
+    title: "Кафедри",
+    description:
+      "Структурні підрозділи, напрями діяльності та викладацький склад.",
+    href: routes.about.departments.index,
+    icon: LucideGraduationCap,
+  },
+  {
+    title: "Вчена рада",
+    description: "Склад, діяльність та документи Вченої ради факультету.",
+    href: routes.about.academicCouncil,
+    icon: LucideLandmark,
+  },
+  {
+    title: "Нормативні документи",
+    description: "Основні положення, правила та нормативна документація.",
+    href: routes.about.regulations,
+    icon: LucideBookOpen,
+  },
+  {
+    title: "Рада стейкхолдерів",
+    description: "Склад ради, план роботи та положення про її діяльність.",
+    href: routes.about.stakeholders.index,
+    icon: LucideUsers,
+  },
+  {
+    title: "Профорієнтаційна робота",
+    description:
+      "Заходи та ініціативи з професійної орієнтації майбутніх вступників.",
+    href: routes.about.proforientation,
+    icon: LucideCompass,
+  },
+  {
+    title: "Матеріально-технічна база",
+    description:
+      "Навчальні аудиторії, спортивні об'єкти та матеріальне забезпечення факультету.",
+    href: routes.about.mtb,
+    icon: LucideDumbbell,
+  },
+];
 
 export default function AboutFaculty() {
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-10">
+    <PageContainer>
       <header>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Дошкільна освіта — перша самоцінна ланка в системі освіти України
-        </h1>
+        <PageHeading title="Дошкільна освіта — перша самоцінна ланка в системі освіти України" />
       </header>
 
       <section
@@ -47,7 +106,7 @@ export default function AboutFaculty() {
 
       <article className="space-y-6 text-base leading-relaxed">
         <header>
-          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl lg:text-3xl">
             ШАНОВНІ КОЛЕГИ, ВСТУПНИКИ, СТУДЕНТИ!
           </h2>
         </header>
@@ -282,6 +341,13 @@ export default function AboutFaculty() {
           Запрошуємо Вас до спілкування і співпраці!
         </p>
       </article>
-    </div>
+
+      <section className="space-y-6">
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl lg:text-3xl">
+          Карта розділу &quot;Про факультет&quot;:
+        </h2>
+        <BranchLinks items={branchItems} />
+      </section>
+    </PageContainer>
   );
 }

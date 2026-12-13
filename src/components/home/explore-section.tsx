@@ -49,7 +49,7 @@ export function ExploreSection() {
             href={href}
             className="group flex min-w-0 items-start gap-4 rounded-xl border bg-card p-4 transition-colors hover:bg-muted/50 sm:p-5"
           >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/60 dark:text-primary-foreground/80">
               <Icon className="size-5" />
             </div>
 

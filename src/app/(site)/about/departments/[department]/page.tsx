@@ -4,6 +4,7 @@ import { departments } from "@/features/departments/config/departments";
 import { DepartmentContent } from "@/features/departments/components/department-content";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { routes } from "@/config/routes";
+import { PageHeading } from "@/components/shared/page-heading";
 
 type Props = {
   params: Promise<{ department: string }>;
@@ -38,9 +39,8 @@ async function DepartmentPageContent({ params }: Props) {
   return (
     <div className="space-y-8">
       <header className="space-y-3">
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
-          {department.label}
-        </h1>
+        <PageHeading title={department.label} />
+
         <p className="text-muted-foreground">
           Науково-педагогічний склад кафедри
         </p>

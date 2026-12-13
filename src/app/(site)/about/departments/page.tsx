@@ -1,13 +1,13 @@
 import { DepartmentsList } from "@/features/departments/components/departments-list";
 import { Suspense } from "react";
+import { PageContainer } from "@/components/shared/page-container";
+import { PageHeading } from "@/components/shared/page-heading";
 
 export default function DepartmentsPage() {
   return (
-    <div className="space-y-8">
+    <PageContainer>
       <header>
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl uppercase text-center">
-          Кафедри факультету
-        </h1>
+        <PageHeading title="Кафедри факультету" />
       </header>
 
       <Suspense
@@ -17,6 +17,6 @@ export default function DepartmentsPage() {
       >
         <DepartmentsList />
       </Suspense>
-    </div>
+    </PageContainer>
   );
 }

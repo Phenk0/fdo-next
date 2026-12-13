@@ -36,7 +36,7 @@ export const navigationItems = [
       },
       {
         title: "Вчена рада",
-        href: routes.about.academicCouncilPersonnel,
+        href: routes.about.academicCouncil,
       },
       {
         title: "Нормативні документи",

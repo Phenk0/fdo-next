@@ -8,6 +8,8 @@ import {
   parseNewsTags,
 } from "@/features/news/lib/news-url";
 import { redirect } from "next/navigation";
+import { PageHeading } from "@/components/shared/page-heading";
+import { PageContainer } from "@/components/shared/page-container";
 
 type Props = {
   searchParams: Promise<{
@@ -31,11 +33,9 @@ export async function NewsArchive({ searchParams }: Props) {
   }
 
   return (
-    <div className="space-y-8">
+    <PageContainer>
       <header className="space-y-3">
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
-          Новини факультету
-        </h1>
+        <PageHeading title="Новини факультету" />
         <p className="text-muted-foreground">
           Публікації, події та оголошення факультету.
         </p>
@@ -66,6 +66,6 @@ export async function NewsArchive({ searchParams }: Props) {
           За вибраними категоріями публікацій не знайдено.
         </p>
       )}
-    </div>
+    </PageContainer>
   );
 }

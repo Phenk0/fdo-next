@@ -31,7 +31,7 @@ export function AboutShortSection() {
             src={dean.photo}
             alt={dean.name}
             fill
-            loading="lazy"
+            loading="eager"
             unoptimized
             sizes="(min-width: 640px) 280px, 100vw"
             className="object-cover"

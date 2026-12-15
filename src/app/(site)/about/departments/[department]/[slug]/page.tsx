@@ -1,9 +1,9 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { departments } from "@/features/departments/config/departments";
 import { FacultyEmployeeProfile } from "@/features/departments/components/faculty-employee-profile";
 import { routes } from "@/config/routes";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
 
 type Props = {
   params: Promise<{
@@ -14,11 +14,9 @@ type Props = {
 
 export default function EmployeePage({ params }: Props) {
   return (
-    <Suspense
-      fallback={<div className="min-h-96 animate-pulse rounded-xl bg-muted" />}
-    >
+    <SuspenseRectangle>
       <EmployeeContent params={params} />
-    </Suspense>
+    </SuspenseRectangle>
   );
 }
 

@@ -1,3 +1,5 @@
+import { PageHeading2 } from "@/components/shared/page-heading-2";
+
 const schedule = [
   {
     title: "Понеділок – четвер",
@@ -32,7 +34,7 @@ const schedule = [
 export function DeaneryWorkingSchedule() {
   return (
     <section className="space-y-5">
-      <h2 className="text-2xl font-semibold">Графік роботи деканату</h2>
+      <PageHeading2 title="Графік роботи деканату" />
 
       <div className="divide-y rounded-xl border bg-card px-5">
         {schedule.map(({ title, description }) => (

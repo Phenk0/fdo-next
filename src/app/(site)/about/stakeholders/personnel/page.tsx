@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 import { DepartmentSwitcher } from "@/components/shared/department-switcher";
-import { PagePdf } from "@/components/shared/page-pdf";
+import { PdfViewer } from "@/components/shared/pdf-viewer";
+import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
 
 const pdfFiles = {
   "preschool-education":
@@ -16,9 +17,7 @@ type Props = {
   searchParams: Promise<{ department?: string }>;
 };
 
-export default async function StakeholdersPersonnelPage({
-  searchParams,
-}: Props) {
+export default function StakeholdersPersonnelPage({ searchParams }: Props) {
   return (
     <PageContainer>
       <PageHeading title="Склад ради стейкхолдерів" />
@@ -26,9 +25,9 @@ export default async function StakeholdersPersonnelPage({
       <Suspense fallback={null}>
         <DepartmentSwitcher />
       </Suspense>
-      <Suspense>
+      <SuspenseRectangle>
         <PageContent searchParams={searchParams} />
-      </Suspense>
+      </SuspenseRectangle>
     </PageContainer>
   );
 }
@@ -40,5 +39,5 @@ async function PageContent({ searchParams }: Props) {
     department === "physical-education"
       ? "physical-education"
       : "preschool-education";
-  return <PagePdf url={pdfFiles[selectedDepartment]} />;
+  return <PdfViewer url={pdfFiles[selectedDepartment]} />;
 }

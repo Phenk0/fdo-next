@@ -26,8 +26,9 @@ export function DeaneryEmployeeCard({
           alt={name}
           width={128}
           height={160}
+          loading={deaneryRole === "Декан факультету" ? "eager" : "lazy"}
           unoptimized
-          className="size-32 shrink-0 rounded-lg object-cover sm:h-40 sm:w-32"
+          className="size-32 h-auto w-auto shrink-0 rounded-lg object-cover sm:h-40 sm:w-32"
         />
       )}
 

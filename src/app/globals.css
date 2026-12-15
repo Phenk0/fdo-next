@@ -233,3 +233,7 @@ body {
     transform: translateX(0);
   }
 }
+
+li {
+  list-style: none;
+}

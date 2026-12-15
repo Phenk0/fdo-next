@@ -13,6 +13,7 @@ import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 import { routes } from "@/config/routes";
 import { BranchLinks } from "@/components/shared/branch-links";
+import { PageHeading2 } from "@/components/shared/page-heading-2";
 
 const branchItems = [
   {
@@ -50,7 +51,7 @@ const branchItems = [
     title: "Профорієнтаційна робота",
     description:
       "Заходи та ініціативи з професійної орієнтації майбутніх вступників.",
-    href: routes.about.proforientation,
+    href: routes.about.careerGuidance,
     icon: LucideCompass,
   },
   {
@@ -343,9 +344,7 @@ export default function AboutFaculty() {
       </article>
 
       <section className="space-y-6">
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl lg:text-3xl">
-          Карта розділу &quot;Про факультет&quot;:
-        </h2>
+        <PageHeading2 title='Карта розділу "Про факультет":' />
         <BranchLinks items={branchItems} />
       </section>
     </PageContainer>

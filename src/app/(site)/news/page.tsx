@@ -1,6 +1,5 @@
-import { Suspense } from "react";
-
 import { NewsArchive } from "@/features/news/components/news-archive";
+import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
 
 type Props = {
   searchParams: Promise<{
@@ -11,10 +10,8 @@ type Props = {
 
 export default function NewsPage({ searchParams }: Props) {
   return (
-    <Suspense
-      fallback={<div className="min-h-96 animate-pulse rounded-xl bg-muted" />}
-    >
+    <SuspenseRectangle>
       <NewsArchive searchParams={searchParams} />
-    </Suspense>
+    </SuspenseRectangle>
   );
 }

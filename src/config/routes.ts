@@ -26,7 +26,7 @@ export const routes = {
       plan: "/about/stakeholders/plan",
       provisions: "/about/stakeholders/provisions",
     },
-    proforientation: "/about/proforientation",
+    careerGuidance: "/about/career-guidance",
     mtb: "/about/mtb",
   },
 
@@ -43,6 +43,19 @@ export const routes = {
     },
     programs: {
       index: "/discipline/programs",
+      preschool: {
+        english: "/discipline/programs/preschool-english",
+        psychology: "/discipline/programs/preschool-psychology",
+        physical: "/discipline/programs/preschool-physical",
+        primary: "/discipline/programs/preschool-primary",
+        bachelor: "/discipline/programs/preschool-bachelor",
+        master: "/discipline/programs/preschool-master",
+        phd: "/discipline/programs/preschool-phd",
+      },
+      physical: {
+        bachelor: "/discipline/programs/physical-bachelor",
+        master: "/discipline/programs/physical-master",
+      },
     },
     regulatoryOk: "/discipline/regulatory-ok",
     selectiveOk: "/discipline/selective-ok",

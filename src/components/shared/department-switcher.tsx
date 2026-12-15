@@ -48,7 +48,7 @@ export function DepartmentSwitcher() {
           size="lg"
           aria-pressed={selectedDepartment === value}
           onClick={() => handleSelect(value)}
-          className="text-xs xs:text-sm sm:text-xs lg:text-lg"
+          className="text-xs sm:text-sm md:text-xs lg:text-lg"
         >
           {label}
         </Button>

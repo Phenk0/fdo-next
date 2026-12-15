@@ -15,7 +15,8 @@ export const siteConfig = {
   facebook: "https://www.facebook.com/groups/311879512960732",
   facebookLogo: "/social-logos/Facebook_White.svg",
   motto:
-    "Vivat Academia! Vivant professores! Vivat membrum quodlibet! Vivant membra quaelibet! Semper sint in flore!",
+    "Дитинство – це не підготовка до майбутнього життя, а справжнє, яскраве, самобутнє, неповторне життя",
+  // "Vivat Academia! Vivant professores! Vivat membrum quodlibet! Vivant membra quaelibet! Semper sint in flore!",
   university: {
     short: "ГНПУ ім. О. Довженка",
     long: "Глухівський національний педагогічний університет імені Олександра Довженка",

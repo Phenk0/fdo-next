@@ -62,10 +62,10 @@ export const navigationItems = [
       },
       {
         title: "Профорієнтаційна робота",
-        href: routes.about.proforientation,
+        href: routes.about.careerGuidance,
       },
       {
-        title: "Матеріально-технічна база",
+        title: "Матеріальна база",
         href: routes.about.mtb,
       },
     ],

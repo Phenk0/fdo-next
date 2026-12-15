@@ -17,12 +17,12 @@ const branchItems = [
   {
     title: "Розклад проміжної атестації",
     href: routes.discipline.examination.intermediateAttestationSchedule,
-    icon: LucideCalendarCheck,
+    icon: LucideCalendarDays,
   },
   {
     title: "Розклад заліково-екзаменаційної сесії",
     href: routes.discipline.examination.sessionSchedule,
-    icon: LucideCalendarDays,
+    icon: LucideCalendarCheck,
   },
 ];
 

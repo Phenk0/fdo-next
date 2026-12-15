@@ -23,6 +23,7 @@ export default function CareerGuidancePage() {
               src={src}
               alt={`Профорієнтаційна робота — фото ${index + 1}`}
               fill
+              loading={index ? "lazy" : "eager"}
               sizes="(max-width: 640px) 100vw, 50vw"
               className="object-cover"
             />

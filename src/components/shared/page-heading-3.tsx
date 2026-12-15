@@ -1,10 +1,18 @@
+import { cn } from "@/lib/utils";
+
 type Props = {
   title: string;
+  className?: string;
 };
 
-export function PageHeading3({ title }: Props) {
+export function PageHeading3({ title, className }: Props) {
   return (
-    <h2 className="text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl">
+    <h2
+      className={cn(
+        "text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl",
+        className,
+      )}
+    >
       {title}
     </h2>
   );

@@ -17,9 +17,9 @@ export default async function DualPage() {
       {items.length > 0 ? (
         <>
           <div
-            className={`grid grid-cols-1 gap-5 ${items.length < 1 && "lg:grid-cols-2"} space-y-4 text-foreground/70`}
+            className={`grid grid-cols-1 gap-5 ${items.length < 1 && "lg:grid-cols-2"} space-y-4`}
           >
-            <PageHeading3 title="Публікації" />
+            <PageHeading3 title="Публікації" className="text-foreground/70" />
             {items.map((item) => (
               <SuspenseRectangle key={item.id}>
                 <NewsCard news={item} featured />

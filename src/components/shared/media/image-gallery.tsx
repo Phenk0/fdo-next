@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   LucideChevronLeft,
   LucideChevronRight,
   LucideMaximize,
   LucideMinimize,
+  LucidePlay,
+  LucidePause,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -18,11 +20,14 @@ type ImageItem = {
 
 type Props = {
   images: ImageItem[];
+  autoplay?: boolean;
 };
 
-export function ImageGallery({ images }: Props) {
+export function ImageGallery({ images, autoplay = false }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(autoplay);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const [slideDirection, setSlideDirection] = useState<"next" | "previous">(
     "next",
@@ -34,7 +39,7 @@ export function ImageGallery({ images }: Props) {
   const hasMultipleImages = images.length > 1;
   const activeImage = images[activeIndex];
 
-  const preloadImage = async (url: string) => {
+  const preloadImage = useCallback(async (url: string) => {
     if (loadedImages.current.has(url)) return;
 
     const image = new window.Image();
@@ -46,9 +51,10 @@ export function ImageGallery({ images }: Props) {
     } catch {
       // The browser will still attempt to display the image normally.
     }
-  };
+  }, []);
 
   const showPrevious = async () => {
+    setIsPlaying(false);
     const nextIndex = activeIndex === 0 ? images.length - 1 : activeIndex - 1;
 
     await preloadImage(images[nextIndex].url); // <- added
@@ -57,6 +63,7 @@ export function ImageGallery({ images }: Props) {
   };
 
   const showNext = async () => {
+    setIsPlaying(false);
     const nextIndex = activeIndex === images.length - 1 ? 0 : activeIndex + 1;
 
     await preloadImage(images[nextIndex].url); // <- added
@@ -96,6 +103,20 @@ export function ImageGallery({ images }: Props) {
   };
 
   useEffect(() => {
+    if (!isPlaying || !hasMultipleImages) return;
+
+    const timeoutId = window.setTimeout(async () => {
+      const nextIndex = (activeIndex + 1) % images.length;
+
+      await preloadImage(images[nextIndex].url); // Preload first
+
+      setSlideDirection("next");
+      setActiveIndex(nextIndex);
+    }, 5000);
+    return () => window.clearTimeout(timeoutId);
+  }, [isPlaying, hasMultipleImages, activeIndex, images, preloadImage]);
+
+  useEffect(() => {
     const handleFullscreenChange = () => {
       setIsFullscreen(document.fullscreenElement === containerRef.current);
     };
@@ -108,6 +129,7 @@ export function ImageGallery({ images }: Props) {
   }, []);
 
   const handlePagination = async (index: number) => {
+    setIsPlaying(false);
     if (index === activeIndex) return;
 
     await preloadImage(images[index].url); // <- added
@@ -182,6 +204,26 @@ export function ImageGallery({ images }: Props) {
                 <LucideChevronRight className="size-5" />
               </Button>
             </div>
+
+            {hasMultipleImages && (
+              <Button
+                variant="secondary"
+                size="icon-lg"
+                onClick={() => setIsPlaying((current) => !current)}
+                aria-label={
+                  isPlaying
+                    ? "Зупинити автопрокрутку"
+                    : "Увімкнути автопрокрутку"
+                }
+                className="absolute left-2 bottom-2 shadow shadow-secondary-foreground/10"
+              >
+                {isPlaying ? (
+                  <LucidePause className="size-5" />
+                ) : (
+                  <LucidePlay className="size-5" />
+                )}
+              </Button>
+            )}
           </>
         )}
 

@@ -68,7 +68,7 @@ export function RegulatoryOkTable({ syllabusList }: RegulatoryOkTableProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Силабус: ${component}`}
-                          className="inline-flex items-center gap-1 text-primary dark:text-secondary-foreground hover:underline"
+                          className="inline-flex items-center gap-1 text-primary dark:text-sidebar-primary hover:underline"
                         >
                           <span className="hidden lg:inline-flex">
                             Переглянути
@@ -85,7 +85,7 @@ export function RegulatoryOkTable({ syllabusList }: RegulatoryOkTableProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Робоча програма: ${component}`}
-                          className="inline-flex items-center gap-1 text-primary dark:text-secondary-foreground hover:underline"
+                          className="inline-flex items-center gap-1 text-primary dark:text-sidebar-primary hover:underline"
                         >
                           <span className="hidden lg:inline-flex">
                             Переглянути

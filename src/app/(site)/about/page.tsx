@@ -260,7 +260,7 @@ export default function AboutFaculty() {
                 href="https://mon.gov.ua/storage/app/media/05.%2001.%202021/VO%202021/49-vo-21.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-primary dark:text-secondary-foreground underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-primary dark:text-sidebar-primary underline-offset-4 hover:underline"
               >
                 за покликанням
                 <LucideExternalLink aria-hidden="true" className="size-4" />

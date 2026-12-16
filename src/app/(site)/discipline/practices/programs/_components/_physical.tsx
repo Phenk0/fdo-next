@@ -175,7 +175,7 @@ function PracticesTable({ title, programsList }: PracticesTableProps) {
                     href={syllabus}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary dark:text-secondary-foreground hover:underline"
+                    className="inline-flex items-center gap-1 text-primary dark:text-sidebar-primary hover:underline"
                   >
                     <span className="hidden lg:inline-flex">Переглянути</span>
                     <LucideExternalLink className="size-3.5 group-hover:size-4" />
@@ -186,7 +186,7 @@ function PracticesTable({ title, programsList }: PracticesTableProps) {
                     href={program}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary dark:text-secondary-foreground hover:underline"
+                    className="inline-flex items-center gap-1 text-primary dark:text-sidebar-primary hover:underline"
                   >
                     <span className="hidden lg:inline-flex">Переглянути</span>
                     <LucideExternalLink className="size-3.5 group-hover:size-4" />

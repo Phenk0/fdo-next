@@ -113,7 +113,7 @@ export async function FacultyEmployeeProfile({ department, slug }: Props) {
                 href={profile.scientificWorksUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-primary hover:underline dark:text-secondary-foreground"
+                className="inline-flex items-center gap-1 text-primary hover:underline dark:text-sidebar-primary"
               >
                 Переглянути наукові праці
                 <LucideExternalLink className="size-4" />

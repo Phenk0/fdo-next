@@ -21,7 +21,7 @@ export function ExternalLink({
       rel="noopener noreferrer"
       {...props}
       className={cn(
-        " group inline-flex items-baseline gap-0.5 text-primary dark:text-secondary-foreground underline-offset-4 hover:underline",
+        " group inline-flex items-baseline gap-0.5 text-primary dark:text-sidebar-primary underline-offset-4 hover:underline",
         className,
       )}
     >

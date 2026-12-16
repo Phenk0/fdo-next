@@ -18,7 +18,7 @@ export function PdfDocument({ url, title = "PDF документ" }: Props) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 text-sm text-primary hover:underline dark:text-secondary-foreground"
+        className="inline-flex items-center gap-1 text-sm text-primary hover:underline dark:text-sidebar-primary"
       >
         {title}
         <LucideExternalLink className="size-3.5" />

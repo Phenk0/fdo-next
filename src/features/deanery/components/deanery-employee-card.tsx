@@ -41,7 +41,7 @@ export function DeaneryEmployeeCard({
           )}
         </div>
 
-        <p className="font-medium text-primary dark:text-secondary-foreground">
+        <p className="font-medium text-primary dark:text-sidebar-primary">
           {deaneryRole}
         </p>
 

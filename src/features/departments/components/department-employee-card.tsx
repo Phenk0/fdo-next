@@ -28,8 +28,7 @@ export function DepartmentEmployeeCard({
     <article
       className={cn(
         "flex flex-col overflow-hidden rounded-xl border bg-card transition-colors",
-        isDepartmentHead &&
-          "border-primary/50 dark:border-secondary-foreground/50",
+        isDepartmentHead && "border-primary/50 dark:border-sidebar-primary/50",
       )}
     >
       <Link
@@ -53,7 +52,7 @@ export function DepartmentEmployeeCard({
           </div>
 
           <div className="min-w-0 space-y-2">
-            <h3 className="font-semibold leading-snug group-hover:text-primary dark:group-hover:text-secondary-foreground">
+            <h3 className="font-semibold leading-snug group-hover:text-primary dark:group-hover:text-sidebar-primary">
               {employee.name}
             </h3>
 
@@ -80,7 +79,7 @@ export function DepartmentEmployeeCard({
               <LucideMail className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <a
                 href={`mailto:${email}`}
-                className="break-all hover:text-primary hover:underline dark:hover:text-secondary-foreground"
+                className="break-all hover:text-primary hover:underline dark:hover:text-sidebar-primary"
               >
                 {email}
               </a>

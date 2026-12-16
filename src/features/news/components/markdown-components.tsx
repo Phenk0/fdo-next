@@ -9,7 +9,7 @@ export const markdownComponents: Components = {
       <a
         href={href}
         {...props}
-        className="inline-flex items-baseline gap-0.5 text-primary dark:text-secondary-foreground underline-offset-4 hover:underline"
+        className="inline-flex items-baseline gap-0.5 text-primary dark:text-sidebar-primary underline-offset-4 hover:underline"
         {...(isExternal
           ? { target: "_blank", rel: "noopener noreferrer" }
           : {})}

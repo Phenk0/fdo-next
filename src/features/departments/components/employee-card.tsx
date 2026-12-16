@@ -19,7 +19,7 @@ export function EmployeeCard({ employee, department }: Props) {
   return (
     <Link
       href={routes.about.departments.employee(department, employee.slug)}
-      className="group flex items-center gap-4 rounded-xl border p-4 transition-colors hover:border-primary/50 dark:hover:border-secondary-foreground/50"
+      className="group flex items-center gap-4 rounded-xl border p-4 transition-colors hover:border-primary/50 dark:hover:border-sidebar-primary/50"
     >
       <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-muted">
         {employee.photoUrl ? (
@@ -37,7 +37,7 @@ export function EmployeeCard({ employee, department }: Props) {
       </div>
 
       <div className="min-w-0 space-y-1">
-        <h3 className="font-semibold group-hover:text-primary dark:group-hover:text-secondary-foreground">
+        <h3 className="font-semibold group-hover:text-primary dark:group-hover:text-sidebar-primary">
           {employee.name}
         </h3>
         {employee.academicTitle && (

@@ -95,7 +95,7 @@ export function NewsCard({
         {news.title && (
           <h3
             className={cn(
-              "font-semibold leading-snug group-hover:text-primary dark:group-hover:text-secondary-foreground line-clamp-3",
+              "font-semibold leading-snug group-hover:text-primary dark:group-hover:text-sidebar-primary line-clamp-3",
               featured ? "text-lg sm:text-xl" : "text-sm",
             )}
             title={news.title}

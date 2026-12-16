@@ -27,7 +27,7 @@ export async function DepartmentsList() {
             <h2 className="text-xl font-semibold lg:text-2xl">
               <Link
                 href={routes.about.departments.department(department.value)}
-                className="transition-colors hover:text-primary dark:hover:text-secondary-foreground"
+                className="transition-colors hover:text-primary dark:hover:text-sidebar-primary"
               >
                 {department.label}
               </Link>

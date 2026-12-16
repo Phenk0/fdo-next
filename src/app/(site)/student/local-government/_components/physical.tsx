@@ -9,7 +9,7 @@ type Props = {
 export function Physical({ localGovernors }: Props) {
   return (
     <>
-      <PageHeading2 title="Спеціальність 014 Середня освіта (Фізична культура)" />
+      <PageHeading2 title="Спеціальність А4.11 Середня освіта (Фізична культура)" />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {localGovernors.map((governor) => (
           <LocalGovernmentCard key={governor.id} localGovernor={governor} />

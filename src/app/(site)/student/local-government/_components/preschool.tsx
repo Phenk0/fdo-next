@@ -9,7 +9,7 @@ type Props = {
 export function Preschool({ localGovernors }: Props) {
   return (
     <>
-      <PageHeading2 title="Спеціальність 012 Дошкільна освіта" />
+      <PageHeading2 title="Спеціальність A2 Дошкільна освіта" />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {localGovernors.map((governor) => (
           <LocalGovernmentCard key={governor.id} localGovernor={governor} />

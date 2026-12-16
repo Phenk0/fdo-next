@@ -7,6 +7,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
+
+import { useMediaQuery } from "@/hooks/use-media-query";
+
 import {
   Drawer,
   DrawerContent,
@@ -14,11 +17,12 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { AsideContent } from "./aside-content";
-import { useMediaQuery } from "@/hooks/use-media-query";
+
 import { cn } from "@/lib/utils";
 
 type AsideContextValue = {
   openAside: () => void;
+  closeAside: () => void;
 };
 
 const AsideContext = createContext<AsideContextValue | null>(null);
@@ -31,9 +35,10 @@ export function AsideProvider({ children }: { children: ReactNode }) {
   const isMobileNavigation = useMediaQuery("(width < 768px)");
 
   const openAside = useCallback(() => setIsOpen(true), []);
+  const closeAside = useCallback(() => setIsOpen(false), []);
 
   return (
-    <AsideContext.Provider value={{ openAside }}>
+    <AsideContext.Provider value={{ openAside, closeAside }}>
       {children}
       {isMobileNavigation && (
         <Drawer open={isOpen} onOpenChange={setIsOpen} swipeDirection="right">

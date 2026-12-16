@@ -1,8 +1,10 @@
 "use client";
 
 import { LucidePanelRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
 import { useAside } from "./aside-provider";
+
+import { Button } from "@/components/ui/button";
 
 export function AsideTrigger() {
   const { openAside } = useAside();

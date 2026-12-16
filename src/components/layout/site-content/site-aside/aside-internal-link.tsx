@@ -1,9 +1,10 @@
 "use client";
 
-import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { useAside } from "@/components/layout/site-content/site-aside/aside-provider";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type AsideExternalLinkProps = Omit<
@@ -21,6 +22,8 @@ export function AsideInternalLink({
 }: AsideExternalLinkProps) {
   const pathname = usePathname();
 
+  const { closeAside } = useAside();
+
   const isActive = pathname === href;
 
   return (
@@ -35,7 +38,7 @@ export function AsideInternalLink({
           : "text-foreground/80 hover:text-foreground",
       )}
       render={
-        <Link href={href} {...props}>
+        <Link href={href} {...props} onClick={closeAside}>
           {children}
         </Link>
       }

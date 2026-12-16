@@ -18,7 +18,7 @@ type Props = {
 export default function LocalGovernmentPage({ searchParams }: Props) {
   return (
     <PageContainer>
-      <PageHeading title="Студентська наука" />
+      <PageHeading title="Студентське самоврядування" />
 
       <Suspense fallback={null}>
         <DepartmentSwitcher />

@@ -1,6 +1,6 @@
 import { PageHeading2 } from "@/components/shared/page-heading-2";
 import { LocalGovernmentCard } from "@/app/(site)/student/local-government/_components/local-government-card";
-import { LocalGovernment } from "@/generated/prisma/client";
+import type { LocalGovernment } from "@/generated/prisma/client";
 
 type Props = {
   localGovernors: LocalGovernment[];

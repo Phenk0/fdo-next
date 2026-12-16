@@ -1,15 +1,16 @@
+import { cn } from "@/lib/utils";
+
+import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { NewsCard } from "@/features/news/components/news-card";
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
-import { getNewsList } from "@/features/news/queries/get-news-list";
 import { PageHeading3 } from "@/components/shared/page-heading-3";
 import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
-import { NewsCard } from "@/features/news/components/news-card";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { getNewsList } from "@/features/news/queries/get-news-list";
+
 import { routes } from "@/config/routes";
 
-export default async function InternshipPage() {
-  const { items } = await getNewsList({ tags: ["science_internship"] });
-
+export default function InternshipPage() {
   return (
     <PageContainer>
       <Breadcrumbs
@@ -23,16 +24,30 @@ export default async function InternshipPage() {
       />
       <PageHeading title="Стажування" />
 
+      <SuspenseRectangle>
+        <InternshipContent />
+      </SuspenseRectangle>
+    </PageContainer>
+  );
+}
+
+async function InternshipContent() {
+  const { items } = await getNewsList({ tags: ["science_internship"] });
+
+  return (
+    <section className="space-y-4">
+      <PageHeading3 title="Публікації" />
+
       <div
-        className={`grid grid-cols-1 gap-5 ${items.length < 1 && "lg:grid-cols-2"} space-y-4 text-foreground/70`}
+        className={cn(
+          "grid grid-cols-1 gap-5",
+          items.length > 1 && "lg:grid-cols-2",
+        )}
       >
-        <PageHeading3 title="Публікації" />
         {items.map((item) => (
-          <SuspenseRectangle key={item.id}>
-            <NewsCard news={item} featured />
-          </SuspenseRectangle>
+          <NewsCard key={item.id} news={item} featured />
         ))}
       </div>
-    </PageContainer>
+    </section>
   );
 }

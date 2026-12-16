@@ -1,5 +1,6 @@
-import { routes } from "@/config/routes";
 import { Department } from "@/generated/prisma/enums";
+
+import { routes } from "@/config/routes";
 
 export type NavigationItem = {
   title: string;

@@ -1,19 +1,19 @@
-import { PageContainer } from "@/components/shared/page-container";
-import { PageHeading } from "@/components/shared/page-heading";
+import Link from "next/link";
+import Image from "next/image";
+import { LucideArrowUpRight } from "lucide-react";
+
+import { getNewsBySlug } from "@/features/news/queries/get-news-by-slug";
 
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { routes } from "@/config/routes";
 import { ExternalLink } from "@/components/shared/external-link";
-import { PageParagraph } from "@/components/shared/page-paragraph";
-import Image from "next/image";
-import Link from "next/link";
+import { PageArticle } from "@/components/shared/page-article";
+import { PageContainer } from "@/components/shared/page-container";
+import { PageHeading } from "@/components/shared/page-heading";
 import { PageHeading3 } from "@/components/shared/page-heading-3";
-import { LucideArrowUpRight } from "lucide-react";
-import { getNewsBySlug } from "@/features/news/queries/get-news-by-slug";
-import { NewsDate } from "@/features/news/components/news-date";
-import { NewsTags } from "@/features/news/components/news-tags";
-import { NewsContent } from "@/features/news/components/news-content";
-import type { NewsContent as NewsContentType } from "@/features/news/schemas/news-content.schema";
+import { PageParagraph } from "@/components/shared/page-paragraph";
+import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
+
+import { routes } from "@/config/routes";
 
 const qualifiedList = [
   { name: "Куліш І.Д.", departmentLink: "ktmdo/kylish-inna" },
@@ -58,22 +58,9 @@ export default async function JeanMonnetPage() {
       </PageParagraph>
       <hr />
       {news && (
-        <section className="space-y-3">
-          <header className="space-y-4">
-            {news.title && (
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
-                {news.title}
-              </h1>
-            )}
-
-            <NewsDate
-              date={news.createdAt}
-              className="text-sm text-muted-foreground"
-            />
-          </header>
-
-          <NewsContent content={news.content as NewsContentType} />
-        </section>
+        <SuspenseRectangle>
+          <PageArticle article={news} />
+        </SuspenseRectangle>
       )}
 
       <hr />

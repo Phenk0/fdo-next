@@ -7,7 +7,6 @@ import {
   LucideGlobe2,
   LucideHandshake,
 } from "lucide-react";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 
 const branchItems = [
   {

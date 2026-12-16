@@ -33,18 +33,16 @@ export default function SciencePage({ searchParams }: Props) {
 async function PageContent({ searchParams }: Props) {
   const { department } = await searchParams;
 
-  const isModePreschool = department !== "physical-education";
+  const isModePhysical = department === "physical-education";
   const { items } = await getNewsList({
     tags: [
-      isModePreschool
-        ? "student_science_preschool"
-        : "student_science_physical",
+      isModePhysical ? "student_science_physical" : "student_science_preschool",
     ],
   });
 
-  return isModePreschool ? (
-    <Preschool news={items} />
-  ) : (
+  return isModePhysical ? (
     <Physical news={items} />
+  ) : (
+    <Preschool news={items} />
   );
 }

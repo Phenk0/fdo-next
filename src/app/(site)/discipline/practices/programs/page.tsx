@@ -28,7 +28,7 @@ export default function PracticesProgramsPage({ searchParams }: Props) {
 async function PageContent({ searchParams }: Props) {
   const { department } = await searchParams;
 
-  const isModePreschool = department !== "physical-education";
+  const isModePhysical = department === "physical-education";
 
-  return isModePreschool ? <Preschool /> : <Physical />;
+  return isModePhysical ? <Physical /> : <Preschool />;
 }

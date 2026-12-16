@@ -1,7 +1,16 @@
 import { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-export  function PageParagraph({children}:{children:ReactNode}) {
+type PageParagraphProps = {
+  children: ReactNode;
+  className?: string;
+};
+export function PageParagraph({ children, className }: PageParagraphProps) {
   return (
-    <p className="text-justify text-sm sm:text-base lg:text-lg">{children}</p>
+    <p
+      className={cn("text-justify text-sm sm:text-base lg:text-lg", className)}
+    >
+      {children}
+    </p>
   );
 }

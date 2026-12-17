@@ -38,11 +38,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body
-        className={cn(
-          "min-h-full flex flex-col 4xl:bg-secondary",
-          scrollbarStyles,
-        )}
+        className={cn("min-h-full flex flex-col 4xl:bg-muted", scrollbarStyles)}
       >
+        <a
+          href="#main-content"
+          className="sr-only z-50 rounded-md bg-background p-3 text-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Перейти до основного вмісту
+        </a>
         <NuqsAdapter>
           <ThemeProvider>{children}</ThemeProvider>
         </NuqsAdapter>

@@ -9,7 +9,7 @@ import { routes } from "@/config/routes";
 
 export function SiteHeader() {
   return (
-    <header className="max-w-480 mx-auto w-full bg-background">
+    <header className="w-full">
       <div className="flex items-center justify-between gap-3 px-4 py-2 text-sm 3xl:justify-end">
         <MenuButton ariaLabel="Відкрити меню" />
 

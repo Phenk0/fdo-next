@@ -9,7 +9,7 @@ const currentYear = new Date().getFullYear();
 
 export function SiteFooter() {
   return (
-    <footer className="max-w-480 mx-auto mt-auto bg-primary text-primary-foreground">
+    <footer className="mt-auto w-full bg-primary text-primary-foreground">
       <div className="mx-auto grid w-full max-w-480 grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* 1. Faculty and university identity */}
         <div className="flex flex-col gap-6">

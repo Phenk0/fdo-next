@@ -29,7 +29,7 @@ export function NewsPagination({ currentPage, totalPages, tags }: Props) {
   });
 
   const linkClass =
-    "flex size-10 items-center justify-center rounded-lg border text-sm transition-colors hover:border-primary hover:text-primary";
+    "flex size-10 items-center justify-center rounded border text-sm transition-colors hover:border-primary hover:text-primary";
 
   return (
     <nav

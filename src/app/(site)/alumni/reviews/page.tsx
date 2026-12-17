@@ -10,13 +10,13 @@ import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
 import { VideoPlayer } from "@/components/shared/media/video-player";
 import { YouTubeEmbed } from "@/components/shared/media/youtube-embed";
 
-import { Physical } from "./_components/physical";
-import { Preschool } from "./_components/preschool";
+import { AlumniReviewsList } from "@/features/alumni/reviews/components/alumni-reviews-list";
 
 import { Specialty } from "@/generated/prisma/enums";
+import { alumniReviewsSearchParamsCache } from "@/features/alumni/reviews/search-params-cache";
 
 type Props = {
-  searchParams: Promise<{ department?: string }>;
+  searchParams: Promise<{ department?: string; page?: number }>;
 };
 
 export default function AlumniReviewsPage({ searchParams }: Props) {
@@ -55,16 +55,17 @@ export default function AlumniReviewsPage({ searchParams }: Props) {
 }
 
 async function PageContent({ searchParams }: Props) {
-  const { department } = await searchParams;
+  const { department, page } =
+    await alumniReviewsSearchParamsCache.parse(searchParams);
 
-  const isModePhysical = department === "physical-education";
-  const { alumniReviews } = await getAlumniReviews({
-    specialty: isModePhysical ? Specialty.physical : Specialty.preschool,
+  const specialty =
+    department === "physical-education"
+      ? Specialty.physical
+      : Specialty.preschool;
+  const results = await getAlumniReviews({
+    specialty,
+    page,
   });
 
-  return isModePhysical ? (
-    <Physical alumniReviews={alumniReviews} />
-  ) : (
-    <Preschool alumniReviews={alumniReviews} />
-  );
+  return <AlumniReviewsList specialty={specialty} {...results} />;
 }

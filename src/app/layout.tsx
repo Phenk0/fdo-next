@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 import { cn } from "@/lib/utils";
 import { scrollbarStyles } from "@/lib/styles/scrollbar";
 import "./globals.css";
+import { GoToTop } from "@/components/shared/go-to-top";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,6 +46,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <NuqsAdapter>
           <ThemeProvider>{children}</ThemeProvider>
         </NuqsAdapter>
+
+        <GoToTop />
       </body>
     </html>
   );

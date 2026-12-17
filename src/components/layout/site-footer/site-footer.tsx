@@ -6,6 +6,7 @@ import { FooterLinks } from "./footer-links";
 import { FooterSocials } from "./footer-socials";
 
 const currentYear = new Date().getFullYear();
+
 export function SiteFooter() {
   return (
     <footer className="max-w-480 mx-auto mt-auto bg-primary text-primary-foreground">

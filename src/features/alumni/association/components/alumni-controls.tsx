@@ -42,7 +42,7 @@ export function AlumniControls() {
         className="h-10 rounded-md border bg-background px-3 text-sm"
       >
         <option value="name">За ім&apos;ям</option>
-        <option value="year">За роком закінчення</option>
+        <option value="year">За роками</option>
       </select>
 
       <select

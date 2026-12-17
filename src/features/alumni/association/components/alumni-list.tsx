@@ -1,8 +1,8 @@
 import type { Alumni } from "@/generated/prisma/client";
-import { PageParagraph } from "@/components/shared/page-paragraph";
 import { AlumniCard } from "./alumni-card";
 import { AlumniControls } from "./alumni-controls";
-import { AlumniPagination } from "./alumni-pagination";
+import { PageParagraph } from "@/components/shared/page-paragraph";
+import { Pagination } from "@/components/shared/pagination";
 
 type Props = {
   alumniAssociation: Alumni[];
@@ -30,10 +30,11 @@ export function AlumniList({
           За вашим запитом випускників не знайдено.
         </PageParagraph>
       )}
-      <AlumniPagination
+      <Pagination
         totalCount={totalCount}
         totalPages={totalPages}
         currentPage={currentPage}
+        ariaLabel="Ассоціація випускників"
       />
     </section>
   );

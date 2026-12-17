@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { cn } from "@/lib/utils";
 import { scrollbarStyles } from "@/lib/styles/scrollbar";
+import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

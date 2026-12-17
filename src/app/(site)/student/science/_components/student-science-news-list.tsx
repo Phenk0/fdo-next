@@ -2,17 +2,23 @@ import { NewsCard } from "@/features/news/components/news-card";
 import { PageHeading2 } from "@/components/shared/page-heading-2";
 import { PageHeading3 } from "@/components/shared/page-heading-3";
 
-import type { News } from "@/generated/prisma/client";
+import type { News, NewsTag } from "@/generated/prisma/client";
 import { cn } from "@/lib/utils";
 
 type Props = {
   news: News[];
+  newsTag: NewsTag;
 };
 
-export function Preschool({ news }: Props) {
+export function StudentScienceNewsList({ news, newsTag }: Props) {
+  const title =
+    newsTag === "student_science_physical"
+      ? "Студентська наука здобувачів спеціальності 014.11/А 4.11 Середня освіта (Фізична культура)"
+      : "Студентська наука здобувачів спеціальності 012/А2 Дошкільна освіта";
+
   return (
     <section className="space-y-3">
-      <PageHeading2 title="Студентська наука здобувачів спеціальності 012/А2 Дошкільна освіта" />
+      <PageHeading2 title={title} />
       {news.length > 0 ? (
         <>
           <PageHeading3 title="Публікації" className="text-foreground/70" />

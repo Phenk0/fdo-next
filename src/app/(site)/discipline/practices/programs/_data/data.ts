@@ -1,18 +1,45 @@
-import { ExternalLink as LucideExternalLink } from "lucide-react";
+export const preschoolPrograms = [
+  {
+    title: "ОК 33 Навчальна практика в ЗДО (ознайомлювальна)",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_33_%D0%9D%D0%B0%D0%B2%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0_%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0_%D0%B2_%D0%97%D0%94%D0%9E_%D0%BE%D0%B7%D0%BD%D0%B0%D0%B9%D0%BE%D0%BC%D0%BB%D1%8E%D0%B2%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0_2024_2025%D0%BD_%D1%80__compressed.pdf?alt=media",
+  },
+  {
+    title: "ОК 34 Педагогічна практика в групах дітей раннього віку",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_34_%D0%9F%D0%B5%D0%B4%D0%B0%D0%B3%D0%BE%D0%B3%D1%96%D1%87%D0%BD%D0%B0_%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0_%D0%B2_%D0%B3%D1%80%D1%83%D0%BF%D0%B0%D1%85_%D0%B4%D1%96%D1%82%D0%B5%D0%B9_%D1%80%D0%B0%D0%BD%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE_%D0%B2%D1%96%D0%BA%D1%83_2024_25_compressed.pdf?alt=media",
+  },
+  {
+    title: "ОК 35 Літня оздоровча практика в ЗДО",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_35%20%D0%9B%D1%96%D1%82%D0%BD%D1%8F%20%D0%BE%D0%B7%D0%B4%D0%BE%D1%80%D0%B2%D1%87%D0%B0%20%D0%B2%20%D0%97%D0%94%D0%9E_compressed.pdf?alt=media",
+  },
+  {
+    title: "ОК 36 Навчальна практика в групах дітей дошкільного віку",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_36%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%B0%20%D0%BD%D0%B0%D0%B2%D1%87%20%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8%202024_compressed.pdf?alt=media",
+  },
+  {
+    title: "ОК 37 Виробнича практика в групах дітей дошкільного віку",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_37_%D0%92%D0%B8%D1%80%D0%BE%D0%B1%D0%BD%D0%B8%D1%87%D0%B0_%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0_%D0%B2_%D0%B3%D1%80%D1%83%D0%BF%D0%B0%D1%85_%D0%B4%D1%96%D1%82%D0%B5%D0%B9_%D0%B4%D0%BE%D1%88%D0%BA%D1%96%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B2%D1%96%D0%BA%D1%83_2024_compressed.pdf?alt=media",
+  },
+  {
+    title: "ОК 38 Пс. Навчальна (психолого-педагогічна) практика в ЗДО",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_38_%D0%9F%D0%A1_%D0%9D%D0%B0%D0%B2%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0_%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE_%D0%BF%D0%B5%D0%B4%D0%B0%D0%B3%D0%BE%D0%B3%D1%96%D1%87%D0%BD%D0%B0_%D0%B2_%D0%97%D0%94%D0%9E_2024_compressed.pdf?alt=media",
+  },
+  {
+    title:
+      "ОК 38Л Навчальна практика з логопедичного супроводу освітнього процесу в ЗДО",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_38_%D0%9B_%D0%A0%D0%9F_%D0%BD%D0%B0%D0%B2%D1%87_%D0%BF%D1%80%D0%B0%D0%BA%D1%82_%D0%B7_%D0%9B%D0%A1%D0%9E%D0%9F_2024_%D1%80_%D0%B2__compressed.pdf?alt=media",
+  },
+  {
+    title: "ОК 39Пс Виробнича (психолого-педагогічна) практика в ЗДО",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_39_%D0%9F%D0%A1_%D0%92%D0%B8%D1%80%D0%BE%D0%B1%D0%BD%D0%B8%D1%87%D0%B0_%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE_%D0%BF%D0%B5%D0%B4%D0%B0%D0%B3%D0%BE%D0%B3%D1%96%D1%87%D0%BD%D0%B0_%D0%B2_%D0%97%D0%94%D0%9E_2024_compressed.pdf?alt=media",
+  },
+  {
+    title:
+      "ОК 39Л Виробнича практика з логопедичного супроводу освітнього процесу в ЗДО",
+    href: "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fpractices%2Fprograms%2F012%2F%D0%9E%D0%9A_39_%D0%9B_%D0%A0%D0%9F_%D0%B2%D0%B8%D1%80%D0%BE%D0%B1%D0%BD_%D0%BF%D1%80_%D0%B7_%D0%9B%D0%A1%D0%9E%D0%9F_2024_%D1%80_%D0%B2__compressed.pdf?alt=media",
+  },
+];
 
-import { PageHeading2 } from "@/components/shared/page-heading-2";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-
-import { PageHeading3 } from "@/components/shared/page-heading-3";
-
-const physicalPractices = {
+export const physicalPractices = {
   practicesBachelor2025: [
     {
       id: 1,
@@ -134,100 +161,3 @@ const physicalPractices = {
     },
   ],
 };
-
-type PracticeType = {
-  id: number;
-  name: string;
-  syllabus: string;
-  program: string;
-};
-
-type PracticesTableProps = {
-  title: string;
-  programsList: PracticeType[];
-};
-
-function PracticesTable({ title, programsList }: PracticesTableProps) {
-  return (
-    <section className="space-y-3">
-      <PageHeading3 title={title} />
-
-      <div className="overflow-x-auto rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-fit px-1.5 text-center">№</TableHead>
-              <TableHead>Назва практики</TableHead>
-              <TableHead className="w-fit px-0 text-center">Силабус</TableHead>
-              <TableHead className="w-fit px-0 text-center whitespace-pre-line">
-                Робоча програма
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {programsList.map(({ id, name, syllabus, program }) => (
-              <TableRow key={id}>
-                <TableCell className="text-center tabular-nums">{id}</TableCell>
-                <TableCell className="whitespace-pre-line">{name}</TableCell>
-                <TableCell className="text-center group hover:p-1.5">
-                  <a
-                    href={syllabus}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary dark:text-sidebar-primary hover:underline"
-                  >
-                    <span className="hidden lg:inline-flex">Переглянути</span>
-                    <LucideExternalLink className="size-3.5 group-hover:size-4" />
-                  </a>
-                </TableCell>
-                <TableCell className="text-center group hover:p-1.5">
-                  <a
-                    href={program}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary dark:text-sidebar-primary hover:underline"
-                  >
-                    <span className="hidden lg:inline-flex">Переглянути</span>
-                    <LucideExternalLink className="size-3.5 group-hover:size-4" />
-                  </a>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </section>
-  );
-}
-
-export function Physical() {
-  return (
-    <section className="space-y-6">
-      <PageHeading2 title="Програми педагогічних практик спеціальності 014 / А4 Середня освіта (Фізична культура) та А4.11 Середня освіта (Фізична культура)" />
-
-      <PracticesTable
-        title="ВСТУП 2026. ОПП Середня освіта
-(фізична культура та організація спортивно-масової та туристичної роботи)
-першого (бакалаврського) рівня вищої освіти"
-        programsList={physicalPractices.practicesBachelor2026}
-      />
-
-      <PracticesTable
-        title="ВСТУП 2025. ОПП Середня освіта (фізична культура та організація спортивно-масової та туристичної роботи)
-першого (бакалаврського) рівня вищої освіти"
-        programsList={physicalPractices.practicesBachelor2025}
-      />
-
-      <PracticesTable
-        title="ВСТУП 2026 ОПП Середня освіта (фізична культура) другого (магістерського) рівня вищої освіти"
-        programsList={physicalPractices.practicesMaster2026}
-      />
-
-      <PracticesTable
-        title="ВСТУП 2025 ОПП Середня освіта (фізична культура) другого (магістерського) рівня вищої освіти"
-        programsList={physicalPractices.practicesMaster2025}
-      />
-    </section>
-  );
-}

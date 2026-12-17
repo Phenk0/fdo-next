@@ -3,8 +3,8 @@ import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 import { DepartmentSwitcher } from "@/components/shared/department-switcher";
 import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
-import { Preschool } from "./_components/_preschool";
-import { Physical } from "./_components/_physical";
+import { Preschool } from "./_components/preschool";
+import { Physical } from "./_components/physical";
 
 type Props = {
   searchParams: Promise<{ department?: string }>;

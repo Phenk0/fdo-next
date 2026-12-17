@@ -29,8 +29,8 @@ export default function IntroductionPage() {
       <section className="bg-muted p-4 rounded border">
         <PageParagraph>
           <b>
-            EDUCATIONAL AND PROFESSIONAL PROGRAMME «Secondary Education(Physical
-            Culture)»
+            EDUCATIONAL AND PROFESSIONAL PROGRAMME «Secondary
+            Education(StarostatList Culture)»
           </b>{" "}
           (Second (master&apos;s) level of higher education){" "}
           <ExternalLink href="https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/entrants%2FSecondary%20Education%20(Physical%20Culture).pdf?alt=media">

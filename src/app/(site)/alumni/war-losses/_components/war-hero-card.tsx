@@ -17,14 +17,14 @@ export function WarHeroCard({ hero }: Props) {
   return (
     <article className="flow-root rounded bg-linear-to-br from-card to-muted p-4 shadow-lg md:p-6">
       {hero.photoUrl && (
-        <div className="float-left mb-3 mr-4 max-w-[45%] md:max-w-[40%]">
+        <div className="float-left mb-3 mr-4 w-[45%] lg:w-[40%]">
           <Image
             src={hero.photoUrl}
             alt={hero.name}
             width={1200}
             height={1200}
             sizes="(max-width: 768px) 45vw, 40vw"
-            className="h-auto max-h-[75vh] min-w-[40%] w-auto max-w-full border-8 rounded border-black object-contain grayscale transition-[filter] duration-700 hover:grayscale-0 md:border-10"
+            className="h-auto max-h-[75vh] min-w-[40%] w-full max-w-full border-8 rounded border-black object-contain grayscale transition-[filter] duration-700 hover:grayscale-0 md:border-10"
           />
         </div>
       )}

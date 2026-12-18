@@ -9,6 +9,7 @@ import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
 import { getNewsList } from "@/features/news/queries/get-news-list";
 
 import { routes } from "@/config/routes";
+import { NewsTag } from "@/generated/prisma/enums";
 
 export default function InternshipPage() {
   return (
@@ -32,7 +33,7 @@ export default function InternshipPage() {
 }
 
 async function InternshipContent() {
-  const { items } = await getNewsList({ tags: ["science_internship"] });
+  const { items } = await getNewsList({ tags: [NewsTag.science_internship] });
 
   return (
     <section className="space-y-4">

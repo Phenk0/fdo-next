@@ -7,9 +7,10 @@ import { NewsCard } from "@/features/news/components/news-card";
 import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
 import { PageHeading3 } from "@/components/shared/page-heading-3";
 import { PageParagraph } from "@/components/shared/page-paragraph";
+import { NewsTag } from "@/generated/prisma/enums";
 
 export default async function DualPage() {
-  const { items } = await getNewsList({ tags: ["dual"] });
+  const { items } = await getNewsList({ tags: [NewsTag.dual] });
 
   return (
     <PageContainer>

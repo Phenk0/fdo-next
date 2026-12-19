@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { departments } from "@/features/departments/config/departments";
-import { DepartmentContent } from "@/features/departments/components/department-content";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { routes } from "@/config/routes";
+import { DepartmentContent } from "@/features/departments/components/department-content";
+import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
+import { departments } from "@/features/departments/config/departments";
+import { routes } from "@/config/routes";
 
 type Props = {
   params: Promise<{ department: string }>;
@@ -12,7 +13,7 @@ type Props = {
 
 export default async function DepartmentPage({ params }: Props) {
   return (
-    <>
+    <PageContainer>
       <Breadcrumbs
         items={[{ label: "Кафедри", href: routes.about.departments.index }]}
       />
@@ -23,7 +24,7 @@ export default async function DepartmentPage({ params }: Props) {
       >
         <DepartmentPageContent params={params} />
       </Suspense>
-    </>
+    </PageContainer>
   );
 }
 

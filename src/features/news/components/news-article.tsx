@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 
-import { routes } from "@/config/routes";
-import { getNewsBySlug } from "@/features/news/queries/get-news-by-slug";
-import { NewsContent } from "./news-content";
-import type { NewsContent as NewsContentType } from "@/features/news/schemas/news-content.schema";
-import { NewsTags } from "@/features/news/components/news-tags";
+import type { NewsContent as NewsContentType } from "../schemas/news-content.schema";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { NewsDate } from "@/features/news/components/news-date";
+import { NewsContent } from "./news-content";
+import { NewsDate } from "./news-date";
+import { NewsTags } from "./news-tags";
+import { getNewsBySlug } from "../queries/get-news-by-slug";
+import { routes } from "@/config/routes";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -19,7 +19,7 @@ export async function NewsArticle({ params }: Props) {
   if (!news) notFound();
 
   return (
-    <article className="mx-auto w-full max-w-4xl space-y-4 lg:space-y-8">
+    <article className="mx-auto w-full max-w-4xl space-y-4 py-4 md:py-6 3xl:py-8">
       <Breadcrumbs
         items={[
           { label: "Головна", href: routes.home },

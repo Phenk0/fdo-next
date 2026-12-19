@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import { departments } from "@/features/departments/config/departments";
-import { FacultyEmployeeProfile } from "@/features/departments/components/faculty-employee-profile";
-import { routes } from "@/config/routes";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { FacultyEmployeeProfile } from "@/features/departments/components/faculty-employee-profile";
+import { PageContainer } from "@/components/shared/page-container";
 import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
+import { departments } from "@/features/departments/config/departments";
+import { routes } from "@/config/routes";
 
 type Props = {
   params: Promise<{
@@ -30,7 +31,7 @@ async function EmployeeContent({ params }: Props) {
   if (!department) notFound();
 
   return (
-    <>
+    <PageContainer>
       <Breadcrumbs
         items={[
           { label: "Кафедри", href: routes.about.departments.index },
@@ -44,6 +45,6 @@ async function EmployeeContent({ params }: Props) {
         department={department.value}
         slug={employeeSlug}
       />
-    </>
+    </PageContainer>
   );
 }

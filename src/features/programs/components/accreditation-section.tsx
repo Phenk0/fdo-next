@@ -11,6 +11,7 @@ export function AccreditationSection({ documents }: Props) {
 
   return (
     <section className="space-y-3">
+      <hr />
       <PageHeading3 title="Акредитація" />
 
       <ul className="list-disc space-y-1 pl-6">

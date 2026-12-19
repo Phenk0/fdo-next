@@ -8,7 +8,7 @@ type ExternalLinkProps = {
   className?: string;
 };
 
-export function ExternalLink({
+export function PageExternalLink({
   href,
   children,
   className,
@@ -19,11 +19,11 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      {...props}
       className={cn(
-        " group inline-flex items-baseline gap-0.5 text-primary dark:text-sidebar-primary underline-offset-4 hover:underline",
+        "group inline-flex items-baseline gap-0.5 text-primary dark:text-sidebar-primary underline-offset-4 hover:underline",
         className,
       )}
+      {...props}
     >
       <span>{children}</span>
       <LucideExternalLink

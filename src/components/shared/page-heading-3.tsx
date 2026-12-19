@@ -7,13 +7,13 @@ type Props = {
 
 export function PageHeading3({ title, className }: Props) {
   return (
-    <h2
+    <h3
       className={cn(
         "text-lg font-semibold tracking-tight sm:text-xl lg:text-2xl",
         className,
       )}
     >
       {title}
-    </h2>
+    </h3>
   );
 }

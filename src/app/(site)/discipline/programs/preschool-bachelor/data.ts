@@ -1,3 +1,6 @@
+import { routes } from "@/config/routes";
+import { Department } from "@/generated/prisma/enums";
+
 export type ProgramDocument = {
   title: string;
   href: string;
@@ -12,15 +15,19 @@ export type ProgramPerson = {
 
 export type ProgramInfo = {
   title: string;
-  degree: string;
-  specialty: string;
-  qualification: string;
+  degree: "Бакалавр" | "Магістр" | "Доктор філософії";
+  kind: "Освітньо-професійна" | "Освітньо-наукова";
+  field: "А Освіта";
+  specialty: "А2 Дошкільна освіта" | "А4 Середня освіта";
+  subject?: "А4.11 Середня освіта (Фізична культура)" | undefined;
+  qualification?: string;
+  qualificationEducational?: string;
+  qualificationProfessional?: string;
   guarantor: ProgramPerson;
 };
 
 export type PublicDiscussion = {
   description: string[];
-  discussionRepresentative?: ProgramPerson;
   projectGroupHead?: ProgramPerson;
   project?: ProgramDocument;
 };
@@ -68,12 +75,17 @@ const document = (title: string, filename: string): ProgramDocument => ({
 export const programInfo: ProgramInfo = {
   title: "Дошкільна освіта",
   degree: "Бакалавр",
+  kind: "Освітньо-професійна",
+  field: "А Освіта",
   specialty: "А2 Дошкільна освіта",
   qualification:
     "Бакалавр дошкільної освіти. Вихователь закладу дошкільної освіти.",
   guarantor: {
     name: "Марєєва Тетяна Вікторівна",
-    href: "/about/departments/kdpp/marieieva-tetiana",
+    href: routes.about.departments.employee(
+      Department.KDPP,
+      "marieieva-tetiana",
+    ),
     description:
       "кандидат педагогічних наук, доцент, доцент кафедри дошкільної педагогіки і психології Глухівського національного педагогічного університету імені Олександра Довженка.",
   },
@@ -99,6 +111,10 @@ export const academicYears: AcademicYear[] = [
       ],
       projectGroupHead: {
         name: "Марєєва Тетяна Вікторівна",
+        href: routes.about.departments.employee(
+          Department.KDPP,
+          "marieieva-tetiana",
+        ),
         email: "dfdo@gnpu.edu.ua",
         description:
           "керівник проєктної групи з розробки освітньо-професійної програми, кандидат педагогічних наук, доцент кафедри дошкільної педагогіки і психології",
@@ -111,12 +127,9 @@ export const academicYears: AcademicYear[] = [
 
     discussions: [
       {
-        title: "Обговорення ОПП",
+        title: "Результати опитування здобувачів освіти",
         documents: [
-          document(
-            "Результати опитування здобувачів освіти",
-            "accreditation-2025_analytical_report-preschool.pdf",
-          ),
+          document("", "accreditation-2025_analytical_report-preschool.pdf"),
         ],
       },
     ],
@@ -144,13 +157,8 @@ export const academicYears: AcademicYear[] = [
 
     discussions: [
       {
-        title: "Обговорення ОПП",
-        documents: [
-          document(
-            "Обговорення освітньої програми з академічною спільнотою",
-            "2025_academic-discussion.pdf",
-          ),
-        ],
+        title: "Обговорення освітньої програми з академічною спільнотою",
+        documents: [document("", "2025_academic-discussion.pdf")],
       },
     ],
   },
@@ -232,27 +240,15 @@ export const academicYears: AcademicYear[] = [
       {
         title: "Результати опитування здобувачів освіти",
         documents: [
-          document(
-            "Діаграми (відповіді)",
-            "2024%20diagrams%20(answers)-speechTherapy.pdf",
-          ),
-          document(
-            "Аналіз анкет",
-            "24%20analysis%20of%20questionnaires-speechTherapy.pdf",
-          ),
+          document("", "2024%20diagrams%20(answers)-speechTherapy.pdf"),
+          document("", "24%20analysis%20of%20questionnaires-speechTherapy.pdf"),
         ],
       },
       {
         title: "Результати опитування випускників",
         documents: [
-          document(
-            "Діаграми (відповіді)",
-            "discussion-2024-diagrams_answers-alumni.pdf",
-          ),
-          document(
-            "Аналіз анкет",
-            "discussion-2024-questionnaries-analysis-alumni.pdf",
-          ),
+          document("", "discussion-2024-diagrams_answers-alumni.pdf"),
+          document("", "discussion-2024-questionnaries-analysis-alumni.pdf"),
         ],
       },
       {

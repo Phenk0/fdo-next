@@ -11,6 +11,7 @@ export function ReviewsSection({ reviews }: Props) {
 
   return (
     <section className="space-y-3">
+      <hr />
       <PageHeading3 title="Рецензії на освітню програму" />
 
       <ul className="list-disc space-y-3 pl-6">

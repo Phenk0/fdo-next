@@ -5,7 +5,7 @@ import {
   preschoolMaster,
 } from "@/app/(site)/discipline/selective-ok/_components/selective-ok-syllabus";
 import { PageHeading3 } from "@/components/shared/page-heading-3";
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 
 export function Preschool() {
   return (
@@ -25,9 +25,9 @@ export function Preschool() {
 
       <section className="space-y-2">
         <PageHeading2 title="Каталог загальноуніверситетських дисциплін" />
-        <ExternalLink href="https://gnpu.edu.ua/osvitnij-proczes/katalog-zagalnouniversytetskyh-dysczyplin/">
+        <PageExternalLink href="https://gnpu.edu.ua/osvitnij-proczes/katalog-zagalnouniversytetskyh-dysczyplin/">
           Перейти за посиланням на сайт університету
-        </ExternalLink>
+        </PageExternalLink>
         <p className="text-muted-foreground">
           Студенти у 5 семестрі обирають 1 дисципліну (3 кредити).
         </p>

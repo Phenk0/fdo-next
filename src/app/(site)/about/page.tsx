@@ -55,7 +55,7 @@ const branchItems = [
     icon: LucideCompass,
   },
   {
-    title: "Матеріально-технічна база",
+    title: "Матеріальна база",
     description:
       "Навчальні аудиторії, спортивні об'єкти та матеріальне забезпечення факультету.",
     href: routes.about.mtb,

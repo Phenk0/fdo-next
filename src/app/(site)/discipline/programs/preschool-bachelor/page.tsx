@@ -1,13 +1,19 @@
 import { PageContainer } from "@/components/shared/page-container";
-import { PageHeading } from "@/components/shared/page-heading";
 import { programInfo, academicYears } from "./data";
-import { ProgramMainInfo } from "@/features/programs/componetns/program-main-info";
-import { ProgramYearSection } from "@/features/programs/componetns/program-year-section";
+import { ProgramMainInfo } from "@/features/programs/components/program-main-info";
+import { ProgramYearSection } from "@/features/programs/components/program-year-section";
+import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { routes } from "@/config/routes";
 
 export default function ProgramPreschoolBachelorPage() {
   return (
     <PageContainer>
-      <PageHeading title="Освітня програма «Дошкільна освіта»" />
+      <Breadcrumbs
+        items={[
+          { label: "Навчання", href: routes.discipline.index },
+          { label: "Освітні програми", href: routes.discipline.programs.index },
+        ]}
+      />
 
       <ProgramMainInfo programInfo={programInfo} />
 

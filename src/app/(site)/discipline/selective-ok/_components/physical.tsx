@@ -5,7 +5,7 @@ import {
   physicalMaster,
 } from "@/app/(site)/discipline/selective-ok/_components/selective-ok-syllabus";
 import { PageHeading3 } from "@/components/shared/page-heading-3";
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 
 export function Physical() {
   return (
@@ -25,9 +25,9 @@ export function Physical() {
 
       <section className="space-y-2">
         <PageHeading2 title="Каталог загальноуніверситетських дисциплін" />
-        <ExternalLink href="https://gnpu.edu.ua/osvitnij-proczes/katalog-zagalnouniversytetskyh-dysczyplin/">
+        <PageExternalLink href="https://gnpu.edu.ua/osvitnij-proczes/katalog-zagalnouniversytetskyh-dysczyplin/">
           покликання на сайт університету
-        </ExternalLink>
+        </PageExternalLink>
         <p className="text-muted-foreground">
           Студенти в 7 семестрі обирають 1 дисципліну (3 кредити).
         </p>

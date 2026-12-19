@@ -15,6 +15,7 @@ export function CurriculumSection({ curriculum }: Props) {
 
   return (
     <section className="space-y-3">
+      <hr />
       <PageHeading3 title="Навчальний план" />
 
       <ul className="list-disc space-y-1 pl-6">

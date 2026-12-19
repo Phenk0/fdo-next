@@ -13,7 +13,7 @@ type Props = {
 
 export function ProgramYearSection({ academicYear }: Props) {
   return (
-    <section className="space-y-5">
+    <section className="p-2.5 space-y-5 bg-muted border rounded shadow lg:p-5">
       <PageHeading2 title={`${academicYear.year} навчальний рік`} />
 
       {academicYear.programs && (

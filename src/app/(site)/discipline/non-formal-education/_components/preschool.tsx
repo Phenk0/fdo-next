@@ -1,5 +1,5 @@
 import { PageHeading2 } from "@/components/shared/page-heading-2";
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 import { PageParagraph } from "@/components/shared/page-paragraph";
 import { PdfViewer } from "@/components/shared/pdf-viewer";
 import { SuspenseRectangle } from "@/components/shared/suspense-rectangle";
@@ -19,9 +19,9 @@ export function Preschool() {
         <PageParagraph>
           Положення «Про порядок визнання результатів навчання, здобутих у
           неформальній та інформальній освіті в Глухівському НПУ ім. О.Довженка»{" "}
-          <ExternalLink href="https://docs.google.com/document/d/1oGLOsz2v-xyvOtFtuDN28tKjMFhsYT00/edit">
+          <PageExternalLink href="https://docs.google.com/document/d/1oGLOsz2v-xyvOtFtuDN28tKjMFhsYT00/edit">
             переглянути
-          </ExternalLink>
+          </PageExternalLink>
         </PageParagraph>
         <PageParagraph>
           Керуючись «Положенням про порядок визнання результатів навчання,

@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 import { PageParagraph } from "@/components/shared/page-paragraph";
@@ -26,9 +26,9 @@ export default function RegistrationPage() {
         <PageParagraph className="text-foreground/80 text-center">
           до 20 квітня 2026 року заповніть реєстраційну форму
         </PageParagraph>
-        <ExternalLink href="https://forms.gle/9BPSUD4KJ3Rk1W5H6">
+        <PageExternalLink href="https://forms.gle/9BPSUD4KJ3Rk1W5H6">
           https://forms.gle/9BPSUD4KJ3Rk1W5H6
-        </ExternalLink>
+        </PageExternalLink>
       </section>
     </PageContainer>
   );

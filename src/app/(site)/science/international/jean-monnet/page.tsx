@@ -5,7 +5,7 @@ import { LucideArrowUpRight } from "lucide-react";
 import { getNewsBySlug } from "@/features/news/queries/get-news-by-slug";
 
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 import { PageArticle } from "@/components/shared/page-article";
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
@@ -54,7 +54,9 @@ export default async function JeanMonnetPage() {
         «Реалізація стратегії екологічної безпеки: інтеграція європейського
         досвіду» 562284-EPP-1-2015-1-UA-EPPJMO-MODULE програми Європейського
         Союзу Еразмус+, напрямок «Жан Моне», має окремий{" "}
-        <ExternalLink href="http://mone.gnpu.edu.ua">веб-сайт</ExternalLink>
+        <PageExternalLink href="http://mone.gnpu.edu.ua">
+          веб-сайт
+        </PageExternalLink>
       </PageParagraph>
       <hr />
       {news && (

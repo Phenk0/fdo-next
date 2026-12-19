@@ -1,7 +1,7 @@
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 import { PageParagraph } from "@/components/shared/page-paragraph";
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 import { PageHeading2 } from "@/components/shared/page-heading-2";
 import { ImageGallery } from "@/components/shared/media/image-gallery";
 
@@ -20,9 +20,9 @@ export default function IntroductionPage() {
             Language and Literature (English)»
           </b>{" "}
           (First (bachelor) level of higher education){" "}
-          <ExternalLink href="https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/entrants%2FEDUCATIONAL_AND_PROFEIONAL_PROGRAM_%C2%ABPre_school_Education_and_Language.pdf?alt=media">
+          <PageExternalLink href="https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/entrants%2FEDUCATIONAL_AND_PROFEIONAL_PROGRAM_%C2%ABPre_school_Education_and_Language.pdf?alt=media">
             Ознайомитися
-          </ExternalLink>
+          </PageExternalLink>
         </PageParagraph>
       </section>
 
@@ -33,9 +33,9 @@ export default function IntroductionPage() {
             Education(StarostatList Culture)»
           </b>{" "}
           (Second (master&apos;s) level of higher education){" "}
-          <ExternalLink href="https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/entrants%2FSecondary%20Education%20(Physical%20Culture).pdf?alt=media">
+          <PageExternalLink href="https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/entrants%2FSecondary%20Education%20(Physical%20Culture).pdf?alt=media">
             Ознайомитися
-          </ExternalLink>
+          </PageExternalLink>
         </PageParagraph>
       </section>
 

@@ -11,6 +11,7 @@ export function DiscussionGroupsSection({ discussions }: Props) {
 
   return (
     <section className="space-y-3">
+      <hr />
       <PageHeading3 title="Обговорення освітньої програми" />
 
       <div className="space-y-4">

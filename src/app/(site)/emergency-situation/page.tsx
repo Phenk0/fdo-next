@@ -1,4 +1,4 @@
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
 import { PageParagraph } from "@/components/shared/page-paragraph";
@@ -18,9 +18,9 @@ export default function EmergencySituationPage() {
 
       <PageParagraph className="text-muted-foreground">
         Більше інформації на сайті ГНПУ:{" "}
-        <ExternalLink href="https://gnpu.edu.ua">
+        <PageExternalLink href="https://gnpu.edu.ua">
           https://gnpu.edu.ua
-        </ExternalLink>{" "}
+        </PageExternalLink>{" "}
         у розділі Безпека освітнього середовища.
       </PageParagraph>
     </PageContainer>

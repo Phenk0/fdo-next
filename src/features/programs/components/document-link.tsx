@@ -1,4 +1,5 @@
 import { ProgramDocument } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 
 type Props = {
   document: ProgramDocument;
@@ -6,13 +7,8 @@ type Props = {
 
 export function DocumentLink({ document }: Props) {
   return (
-    <a
-      href={document.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-primary underline underline-offset-4 hover:text-primary/80"
-    >
-      {document.title}
-    </a>
+    <PageExternalLink href={document.href}>
+      {document.title || "Переглянути"}
+    </PageExternalLink>
   );
 }

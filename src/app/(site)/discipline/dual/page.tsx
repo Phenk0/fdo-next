@@ -1,6 +1,6 @@
 import { PageContainer } from "@/components/shared/page-container";
 import { PageHeading } from "@/components/shared/page-heading";
-import { ExternalLink } from "@/components/shared/external-link";
+import { PageExternalLink } from "@/components/shared/page-external-link";
 import { PdfViewer } from "@/components/shared/pdf-viewer";
 import { getNewsList } from "@/features/news/queries/get-news-list";
 import { NewsCard } from "@/features/news/components/news-card";
@@ -37,16 +37,16 @@ export default async function DualPage() {
           освіти за обраними спеціальностями (Наказ МОН України №991 від
           15.09.2021 «Про внесення змін до наказу Міністерства освіти і науки
           України від 15 жовтня 2019 1296»{" "}
-          <ExternalLink href="https://nmc-vfpo.com/wp-content/uploads/2019/09/nakaz-mon-991-15.09.2021-zminy-do-1296-1_compressed.pdf">
+          <PageExternalLink href="https://nmc-vfpo.com/wp-content/uploads/2019/09/nakaz-mon-991-15.09.2021-zminy-do-1296-1_compressed.pdf">
             ознайомитися
-          </ExternalLink>
+          </PageExternalLink>
         </PageParagraph>
         <PageParagraph>
           Положення про дуальну форму здобуття освіти в Глухівському
           національному педагогічному університеті імені Олександра Довженка{" "}
-          <ExternalLink href="https://docs.google.com/document/d/1DuCSj5E1AY4NbDMhJa6b0kFQymq3sEbe/view">
+          <PageExternalLink href="https://docs.google.com/document/d/1DuCSj5E1AY4NbDMhJa6b0kFQymq3sEbe/view">
             ознайомитися
-          </ExternalLink>
+          </PageExternalLink>
         </PageParagraph>
       </section>
       <section>

@@ -57,4 +57,5 @@ export type AcademicYear = {
   reviews?: ProgramReview[];
   discussions?: DiscussionGroup[];
   accreditation?: ProgramDocument[];
+  monitoring?: ProgramDocument[];
 };

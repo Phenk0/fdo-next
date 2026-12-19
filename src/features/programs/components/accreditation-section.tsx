@@ -11,7 +11,7 @@ export function AccreditationSection({ documents }: Props) {
   if (documents.length === 0) return null;
 
   return (
-    <section className="space-y-3">
+    <section className="space-y-2">
       <hr />
       <PageHeading3 title="Акредитація" />
 

@@ -15,7 +15,7 @@ export function CurriculumSection({ curriculum }: Props) {
   if (documents.length === 0) return null;
 
   return (
-    <section className="space-y-3">
+    <section className="space-y-2">
       <hr />
       <PageHeading3 title="Навчальний план" />
 
@@ -30,6 +30,13 @@ export function CurriculumSection({ curriculum }: Props) {
           - <DocumentLink document={curriculum.partTime} />
         </PageParagraph>
       )}
+
+      {curriculum.documents &&
+        curriculum.documents.map((document) => (
+          <PageParagraph key={document.href} className="pl-6">
+            - <DocumentLink document={document} />
+          </PageParagraph>
+        ))}
     </section>
   );
 }

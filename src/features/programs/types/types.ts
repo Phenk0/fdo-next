@@ -43,6 +43,7 @@ export type DiscussionGroup = {
 export type Curriculum = {
   fullTime?: ProgramDocument;
   partTime?: ProgramDocument;
+  documents?: ProgramDocument[];
 };
 
 export type AcademicYear = {

@@ -1,6 +1,8 @@
-import { PageHeading3 } from "@/components/shared/page-heading-3";
+import type { DiscussionGroup } from "@/features/programs/types/types";
 import { DocumentLink } from "./document-link";
-import type { DiscussionGroup } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageHeading4 } from "@/components/shared/page-heading-4";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 
 type Props = {
   discussions: DiscussionGroup[];
@@ -17,15 +19,15 @@ export function DiscussionGroupsSection({ discussions }: Props) {
       <div className="space-y-4">
         {discussions.map((group) => (
           <div key={group.title} className="space-y-2">
-            <h4 className="font-semibold">{group.title}</h4>
+            <PageHeading4 title={group.title} />
 
-            <ul className="list-disc space-y-1 pl-6">
+            <div>
               {group.documents.map((document) => (
-                <li key={document.href}>
+                <PageParagraph key={document.href} className="pl-6">
                   <DocumentLink document={document} />
-                </li>
+                </PageParagraph>
               ))}
-            </ul>
+            </div>
           </div>
         ))}
       </div>

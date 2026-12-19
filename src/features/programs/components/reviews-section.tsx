@@ -1,6 +1,8 @@
-import { PageHeading3 } from "@/components/shared/page-heading-3";
+import type { ProgramReview } from "@/features/programs/types/types";
 import { DocumentLink } from "./document-link";
-import type { ProgramReview } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageHeading4 } from "@/components/shared/page-heading-4";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 
 type Props = {
   reviews: ProgramReview[];
@@ -18,15 +20,16 @@ export function ReviewsSection({ reviews }: Props) {
         {reviews.map((review) => (
           <li key={review.document.href}>
             <div className="space-y-1">
-              <p className="font-medium">{review.reviewer}</p>
+              <PageHeading4 title={review.reviewer} />
 
               {review.description && (
-                <p className="text-sm text-muted-foreground">
+                <PageParagraph className="text-muted-foreground">
                   {review.description}
-                </p>
+                </PageParagraph>
               )}
-
-              <DocumentLink document={review.document} />
+              <PageParagraph>
+                <DocumentLink document={review.document} />
+              </PageParagraph>
             </div>
           </li>
         ))}

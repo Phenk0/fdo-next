@@ -1,7 +1,8 @@
-import { PageHeading3 } from "@/components/shared/page-heading-3";
+import type { PublicDiscussion } from "../types/types";
 import { DocumentLink } from "./document-link";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 import { PersonDetails } from "./person-details";
-import type { PublicDiscussion } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
 
 type Props = {
   discussion: PublicDiscussion;
@@ -13,15 +14,13 @@ export function PublicDiscussionSection({ discussion }: Props) {
       <PageHeading3 title="Громадське обговорення освітньої програми" />
 
       {discussion.description.map((paragraph, index) => (
-        <p key={index}>{paragraph}</p>
+        <PageParagraph key={index}>{paragraph}</PageParagraph>
       ))}
 
       {discussion.project && (
-        <ul className="list-disc space-y-1 pl-6">
-          <li>
-            <DocumentLink document={discussion.project} />
-          </li>
-        </ul>
+        <PageParagraph className="space-y-1 pl-6">
+          <DocumentLink document={discussion.project} />
+        </PageParagraph>
       )}
 
       {discussion.projectGroupHead && (

@@ -1,4 +1,4 @@
-import { ProgramDocument } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import { ProgramDocument } from "@/features/programs/types/types";
 import { PageExternalLink } from "@/components/shared/page-external-link";
 
 type Props = {

@@ -1,4 +1,4 @@
-import type { ProgramInfo } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import type { ProgramInfo } from "@/features/programs/types/types";
 import { PageInternalLink } from "@/components/shared/page-internal-link";
 
 type Props = {
@@ -9,7 +9,7 @@ export function ProgramMainInfo({ programInfo }: Props) {
   const { guarantor } = programInfo;
 
   return (
-    <section className="-mt-2 p-2 space-y-4 bg-muted border rounded shadow lg:p-4">
+    <section className="-mt-2 p-2 space-y-4 bg-muted border rounded shadow text-justify text-sm sm:text-base lg:text-lg lg:p-4">
       <dl className="grid gap-3 sm:grid-cols-[260px_1fr]">
         <dt className="font-semibold">Освітньо-професійна програма</dt>
         <dd>{programInfo.title}</dd>
@@ -27,16 +27,20 @@ export function ProgramMainInfo({ programInfo }: Props) {
             <dd>{programInfo.subject}</dd>
           </>
         )}
-        {programInfo.qualification ? (
+        {programInfo.qualification && (
           <>
             <dt className="font-semibold">Кваліфікація</dt>
             <dd>{programInfo.qualification}</dd>
           </>
-        ) : (
+        )}
+        {programInfo.qualificationEducational && (
           <>
             <dt className="font-semibold">Освітня кваліфікація</dt>
             <dd>{programInfo.qualificationEducational}</dd>
-
+          </>
+        )}
+        {programInfo.qualificationProfessional && (
+          <>
             <dt className="font-semibold">Професійна кваліфікація</dt>
             <dd>{programInfo.qualificationProfessional}</dd>
           </>
@@ -53,9 +57,7 @@ export function ProgramMainInfo({ programInfo }: Props) {
             )}
 
             {guarantor.description && (
-              <p className="text-sm text-muted-foreground">
-                {guarantor.description}
-              </p>
+              <p className="text-muted-foreground">{guarantor.description}</p>
             )}
           </div>
         </dd>

@@ -1,6 +1,8 @@
-import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { AcademicYear } from "@/features/programs/types/types";
 import { DocumentLink } from "./document-link";
-import { AcademicYear } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageHeading4 } from "@/components/shared/page-heading-4";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 
 type Props = {
   programs: NonNullable<AcademicYear["programs"]>;
@@ -17,27 +19,23 @@ export function ProgramDocuments({ programs }: Props) {
 
       {programs.current && programs.current.length > 0 && (
         <div className="space-y-2">
-          <h4 className="font-semibold">Діюча освітня програма</h4>
-          <ul className="list-disc space-y-1 pl-6">
-            {programs.current.map((document) => (
-              <li key={document.href}>
-                <DocumentLink document={document} />
-              </li>
-            ))}
-          </ul>
+          <PageHeading4 title="Діюча освітня програма" />
+          {programs.current.map((document) => (
+            <PageParagraph key={document.href} className="space-y-1 pl-6">
+              <DocumentLink document={document} />
+            </PageParagraph>
+          ))}
         </div>
       )}
 
       {programs.projects && programs.projects.length > 0 && (
         <div className="space-y-2">
-          <h4 className="font-semibold">Проєкти освітньої програми</h4>
-          <ul className="list-disc space-y-1 pl-6">
-            {programs.projects.map((document) => (
-              <li key={document.href}>
-                <DocumentLink document={document} />
-              </li>
-            ))}
-          </ul>
+          <PageHeading4 title="Проєкт освітньої програми" />
+          {programs.projects.map((document) => (
+            <PageParagraph key={document.href} className="space-y-1 pl-6">
+              <DocumentLink document={document} />
+            </PageParagraph>
+          ))}
         </div>
       )}
     </section>

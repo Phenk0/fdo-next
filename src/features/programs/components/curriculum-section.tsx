@@ -1,6 +1,7 @@
-import { PageHeading3 } from "@/components/shared/page-heading-3";
+import type { Curriculum } from "@/features/programs/types/types";
 import { DocumentLink } from "./document-link";
-import type { Curriculum } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 
 type Props = {
   curriculum: Curriculum;
@@ -18,19 +19,17 @@ export function CurriculumSection({ curriculum }: Props) {
       <hr />
       <PageHeading3 title="Навчальний план" />
 
-      <ul className="list-disc space-y-1 pl-6">
-        {curriculum.fullTime && (
-          <li>
-            <DocumentLink document={curriculum.fullTime} />
-          </li>
-        )}
+      {curriculum.fullTime && (
+        <PageParagraph className="space-y-1 pl-6">
+          - <DocumentLink document={curriculum.fullTime} />
+        </PageParagraph>
+      )}
 
-        {curriculum.partTime && (
-          <li>
-            <DocumentLink document={curriculum.partTime} />
-          </li>
-        )}
-      </ul>
+      {curriculum.partTime && (
+        <PageParagraph className="space-y-1 pl-6">
+          - <DocumentLink document={curriculum.partTime} />
+        </PageParagraph>
+      )}
     </section>
   );
 }

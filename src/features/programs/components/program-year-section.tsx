@@ -1,11 +1,11 @@
+import type { AcademicYear } from "@/features/programs/types/types";
+import { AccreditationSection } from "./accreditation-section";
+import { CurriculumSection } from "./curriculum-section";
+import { DiscussionGroupsSection } from "./discussion-groups-section";
 import { PageHeading2 } from "@/components/shared/page-heading-2";
 import { ProgramDocuments } from "./program-documents";
 import { PublicDiscussionSection } from "./public-discussion-section";
-import { CurriculumSection } from "./curriculum-section";
 import { ReviewsSection } from "./reviews-section";
-import { DiscussionGroupsSection } from "./discussion-groups-section";
-import { AccreditationSection } from "./accreditation-section";
-import type { AcademicYear } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
 
 type Props = {
   academicYear: AcademicYear;
@@ -28,12 +28,12 @@ export function ProgramYearSection({ academicYear }: Props) {
         <CurriculumSection curriculum={academicYear.curriculum} />
       )}
 
-      {academicYear.reviews && academicYear.reviews.length > 0 && (
-        <ReviewsSection reviews={academicYear.reviews} />
-      )}
-
       {academicYear.discussions && academicYear.discussions.length > 0 && (
         <DiscussionGroupsSection discussions={academicYear.discussions} />
+      )}
+
+      {academicYear.reviews && academicYear.reviews.length > 0 && (
+        <ReviewsSection reviews={academicYear.reviews} />
       )}
 
       {academicYear.accreditation && academicYear.accreditation.length > 0 && (

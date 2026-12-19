@@ -1,77 +1,18 @@
-import { routes } from "@/config/routes";
 import { Department } from "@/generated/prisma/enums";
+import { createProgramDocument } from "@/features/programs/lib/utils";
+import { routes } from "@/config/routes";
+import type {
+  AcademicYear,
+  ProgramInfo,
+} from "@/features/programs/types/types";
 
-export type ProgramDocument = {
-  title: string;
-  href: string;
-};
+// Mini utilities
+const storageFolder = "accreditation-preschool-speech-therapy";
 
-export type ProgramPerson = {
-  name: string;
-  href?: string;
-  email?: string;
-  description?: string;
-};
+const document = (title: string, filename: string) =>
+  createProgramDocument(storageFolder, title, filename);
 
-export type ProgramInfo = {
-  title: string;
-  degree: "Бакалавр" | "Магістр" | "Доктор філософії";
-  kind: "Освітньо-професійна" | "Освітньо-наукова";
-  field: "А Освіта";
-  specialty: "А2 Дошкільна освіта" | "А4 Середня освіта";
-  subject?: "А4.11 Середня освіта (Фізична культура)" | undefined;
-  qualification?: string;
-  qualificationEducational?: string;
-  qualificationProfessional?: string;
-  guarantor: ProgramPerson;
-};
-
-export type PublicDiscussion = {
-  description: string[];
-  projectGroupHead?: ProgramPerson;
-  project?: ProgramDocument;
-};
-
-export type ProgramReview = {
-  reviewer: string;
-  description?: string;
-  document: ProgramDocument;
-};
-
-export type DiscussionGroup = {
-  title: string;
-  documents: ProgramDocument[];
-};
-
-export type Curriculum = {
-  fullTime?: ProgramDocument;
-  partTime?: ProgramDocument;
-};
-
-export type AcademicYear = {
-  year: string;
-  programs?: {
-    current?: ProgramDocument[];
-    projects?: ProgramDocument[];
-  };
-  publicDiscussion?: PublicDiscussion;
-  curriculum?: Curriculum;
-  reviews?: ProgramReview[];
-  discussions?: DiscussionGroup[];
-  accreditation?: ProgramDocument[];
-};
-
-const storageBase =
-  "https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/discipline%2Fprograms%2Faccreditation-preschool-speech-therapy%2F";
-
-const getDocumentUrl = (filename: string) =>
-  `${storageBase}${filename}?alt=media`;
-
-const document = (title: string, filename: string): ProgramDocument => ({
-  title,
-  href: getDocumentUrl(filename),
-});
-
+// Program data
 export const programInfo: ProgramInfo = {
   title: "Дошкільна освіта",
   degree: "Бакалавр",

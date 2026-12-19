@@ -1,6 +1,7 @@
-import { PageHeading3 } from "@/components/shared/page-heading-3";
+import type { ProgramDocument } from "@/features/programs/types/types";
 import { DocumentLink } from "./document-link";
-import type { ProgramDocument } from "@/app/(site)/discipline/programs/preschool-bachelor/data";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 
 type Props = {
   documents: ProgramDocument[];
@@ -14,13 +15,11 @@ export function AccreditationSection({ documents }: Props) {
       <hr />
       <PageHeading3 title="Акредитація" />
 
-      <ul className="list-disc space-y-1 pl-6">
-        {documents.map((document) => (
-          <li key={document.href}>
-            <DocumentLink document={document} />
-          </li>
-        ))}
-      </ul>
+      {documents.map((document) => (
+        <PageParagraph key={document.href} className="pl-6">
+          <DocumentLink document={document} />
+        </PageParagraph>
+      ))}
     </section>
   );
 }

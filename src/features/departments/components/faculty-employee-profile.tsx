@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
-import { getEmployeeProfile } from "@/features/departments/queries/get-employee-profile";
-import { PdfDocument } from "@/components/shared/media/pdf-document";
-import { LucideExternalLink } from "lucide-react";
-import { ImageGallery } from "@/components/shared/media/image-gallery";
-import { AcademicProfiles } from "@/features/departments/components/academic-profiles";
 import Image from "next/image";
+import { AcademicProfiles } from "@/features/departments/components/academic-profiles";
+import { ImageGallery } from "@/components/shared/media/image-gallery";
+import { LucideExternalLink } from "lucide-react";
+import { PageHeading2 } from "@/components/shared/page-heading-2";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageParagraph } from "@/components/shared/page-paragraph";
+import { PdfDocument } from "@/components/shared/media/pdf-document";
+import { getEmployeeProfile } from "@/features/departments/queries/get-employee-profile";
 
 type InfoSectionProps = {
   title: string;
@@ -16,10 +19,12 @@ function InfoSection({ title, items }: InfoSectionProps) {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold">{title}</h2>
+      <PageHeading3 title={title} />{" "}
       <ul className="list-inside list-disc space-y-2 text-muted-foreground">
         {items.map((item, index) => (
-          <li key={index}>{item}</li>
+          <li key={index}>
+            <PageParagraph>{item}</PageParagraph>
+          </li>
         ))}
       </ul>
     </section>
@@ -55,17 +60,17 @@ export async function FacultyEmployeeProfile({ department, slug }: Props) {
 
         <div className="space-y-3">
           <div className="space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
-              {employee.name}
-            </h1>
+            <PageHeading2 title={employee.name} />
             {employee.academicTitle && (
-              <p className="text-muted-foreground">{employee.academicTitle}</p>
+              <PageParagraph className="text-muted-foreground">
+                {employee.academicTitle}
+              </PageParagraph>
             )}
-            <p>{profile.jobTitle}</p>
+            <PageParagraph>{profile.jobTitle}</PageParagraph>
           </div>
 
           {employee.emails.length > 0 && (
-            <div className="space-y-2 text-sm">
+            <div className="space-y-2 text-sm lg:text-base">
               {employee.emails.map((email) => (
                 <p key={email}>
                   <a href={`mailto:${email}`} className="hover:underline">
@@ -91,7 +96,7 @@ export async function FacultyEmployeeProfile({ department, slug }: Props) {
         />
         <InfoSection title="Наукове керівництво" items={profile.supervisions} />
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold">Наукометричні профілі</h2>
+          <PageHeading3 title="Наукометричні профілі" />
           <AcademicProfiles
             googleAcademy={profile.googleAcademy}
             WoSRID={profile.WoSRID}
@@ -102,7 +107,7 @@ export async function FacultyEmployeeProfile({ department, slug }: Props) {
         </section>
         {(profile.scientificWorksPDF || profile.scientificWorksUrl) && (
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold">Наукові праці</h2>
+            <PageHeading3 title="Наукові праці" />
 
             {profile.scientificWorksPDF && (
               <PdfDocument url={profile.scientificWorksPDF} />
@@ -123,7 +128,7 @@ export async function FacultyEmployeeProfile({ department, slug }: Props) {
         )}
         {profile.professionalActivities && (
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold">Професійна активність</h2>
+            <PageHeading3 title="Професійна активність" />
 
             {profile.professionalActivities && (
               <PdfDocument url={profile.professionalActivities} />
@@ -133,20 +138,21 @@ export async function FacultyEmployeeProfile({ department, slug }: Props) {
 
         {profile.professionalDevelopment.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold">
-              Професійний розвиток та досвід експертної діяльності
-            </h2>
+            <PageHeading3 title="Професійний розвиток та досвід експертної діяльності" />
 
             {profile.professionalDevelopment.map((paragraph, index) => (
-              <p key={index} className="leading-relaxed text-muted-foreground">
+              <PageParagraph
+                key={index}
+                className="leading-relaxed text-muted-foreground"
+              >
                 {paragraph}
-              </p>
+              </PageParagraph>
             ))}
           </section>
         )}
         {(profile.certificationInfo || profile.certificates.length > 0) && (
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold">Підвищення кваліфікації</h2>
+            <PageHeading3 title="Підвищення кваліфікації" />
 
             {profile.certificationInfo && (
               <PdfDocument url={profile.certificationInfo} />

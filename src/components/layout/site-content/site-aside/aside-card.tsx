@@ -17,7 +17,10 @@ export function AsideCard({
 }: AsideCardProps) {
   return (
     <section
-      className={cn("rounded-lg border overflow-hidden mb-2", className)}
+      className={cn(
+        "rounded-lg border overflow-hidden mb-2 lg:text-lg",
+        className,
+      )}
     >
       <h2 className="px-4 py-3 font-semibold bg-primary/95 text-primary-foreground">
         {titleLink ? (

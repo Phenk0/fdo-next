@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Mail as LucideMail, Phone as LucidePhone } from "lucide-react";
+import { PageHeading2 } from "@/components/shared/page-heading-2";
 
 type Props = {
   name: string;
@@ -34,19 +35,21 @@ export function DeaneryEmployeeCard({
 
       <div className="flex min-w-0 flex-col items-center gap-2 sm:items-start">
         <div className="space-y-1">
-          <h2 className="text-lg font-semibold">{name}</h2>
+          <PageHeading2 title={name} />
 
           {academicTitle && (
-            <p className="text-sm text-muted-foreground">{academicTitle}</p>
+            <p className="text-sm text-muted-foreground sm:text-base lg:text-lg">
+              {academicTitle}
+            </p>
           )}
         </div>
 
-        <p className="font-medium text-primary dark:text-sidebar-primary">
+        <p className="font-medium text-primary dark:text-sidebar-primary text-sm sm:text-base lg:text-lg">
           {deaneryRole}
         </p>
 
         {(emails.length > 0 || phones.length > 0) && (
-          <div className="mt-2 flex flex-col items-center gap-2 text-sm sm:items-start">
+          <div className="mt-2 flex flex-col items-center gap-2 text-sm sm:items-start sm:text-base lg:text-lg">
             {emails.map((email) => (
               <a
                 key={email}

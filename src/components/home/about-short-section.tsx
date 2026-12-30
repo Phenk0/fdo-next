@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { routes } from "@/config/routes";
 import { Button } from "@/components/ui/button";
 import { LucideArrowRight } from "lucide-react";
+import { PageHeading2 } from "@/components/shared/page-heading-2";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 import { cn } from "@/lib/utils";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { routes } from "@/config/routes";
 
 const dean = {
   name: "Аліна Дмитренко",
@@ -39,47 +40,46 @@ export function AboutShortSection() {
         </div>
 
         <div className="text-center sm:text-left md:text-center lg:text-left">
-          <p className="font-semibold">{dean.name}</p>
-          <p className="text-sm text-muted-foreground">{dean.role}</p>
+          <PageParagraph className="font-semibold">{dean.name}</PageParagraph>
+          <PageParagraph className="text-muted-foreground">
+            {dean.role}
+          </PageParagraph>
         </div>
       </div>
 
       <div className="flex flex-col justify-center gap-5">
         <div className="space-y-2">
-          <p className="text-base text-end text-muted-foreground/80 font-medium leading-relaxed">
+          <PageParagraph className="text-end text-muted-foreground/80 font-medium leading-relaxed">
             Вітальне слово декана
-          </p>
-          <SectionHeading
-            id="about-short-title"
-            title="Шановні студенти, колеги, випускники та гості нашого сайту!"
-          />
+          </PageParagraph>
+          <PageHeading2 title="Шановні студенти, колеги, випускники та гості нашого сайту!" />
         </div>
 
-        <div className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          <p className="text-justify">
+        <div className="space-y-4 leading-relaxed text-muted-foreground">
+          <PageParagraph>
             Щиро вітаю вас на сайті факультету! Для нас факультет — це не лише
             освітній простір, а передусім спільнота людей, яких об&apos;єднують
             прагнення до знань, професійного зростання, творчості та постійного
             самовдосконалення.
-          </p>
+          </PageParagraph>
 
-          <p className="text-justify">
+          <PageParagraph>
             Ми переконані, що якісна освіта починається з поваги до особистості,
             відкритості до нового та любові до своєї справи. Саме тому прагнемо
             створювати середовище, у якому кожен студент може розкрити свій
             потенціал, здобути ґрунтовні знання, реалізувати власні ідеї та
             впевнено будувати професійне майбутнє.
-          </p>
+          </PageParagraph>
 
-          <p className="text-justify">
+          <PageParagraph>
             Запрошую вас ближче познайомитися з нашим факультетом, його
             освітніми програмами, науковими здобутками, викладачами та
             студентським життям.
-          </p>
+          </PageParagraph>
         </div>
-        <p className="font-medium">
+        <PageParagraph className="font-medium">
           Будемо раді бачити вас частиною нашої спільноти!
-        </p>
+        </PageParagraph>
 
         <div>
           <Button

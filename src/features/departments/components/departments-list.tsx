@@ -4,6 +4,7 @@ import { getDepartmentEmployees } from "@/features/departments/queries/get-depar
 import { EmployeeCard } from "./employee-card";
 import Link from "next/link";
 import { routes } from "@/config/routes";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 
 export async function DepartmentsList() {
   const employees = await getDepartmentEmployees();
@@ -24,7 +25,7 @@ export async function DepartmentsList() {
 
         return (
           <section key={department.value} className="space-y-5">
-            <h2 className="text-xl font-semibold lg:text-2xl">
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl lg:text-3xl">
               <Link
                 href={routes.about.departments.department(department.value)}
                 className="transition-colors hover:text-primary dark:hover:text-sidebar-primary"
@@ -47,9 +48,9 @@ export async function DepartmentsList() {
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">
+              <PageParagraph className="text-muted-foreground">
                 Інформація про працівників кафедри наразі відсутня.
-              </p>
+              </PageParagraph>
             )}
           </section>
         );

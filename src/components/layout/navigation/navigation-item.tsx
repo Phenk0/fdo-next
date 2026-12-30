@@ -62,7 +62,7 @@ export function NavigationItemRow({ item }: { item: NavigationItem }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="flex items-center gap-2 rounded-md px-4 py-2 text-base text-primary-foreground "
+            className="flex items-center gap-2 rounded-md px-4 py-2 text-base text-primary-foreground lg:text-lg"
           >
             {item.title} <LucideExternalLink className="size-4 shrink-0" />
           </a>
@@ -71,7 +71,7 @@ export function NavigationItemRow({ item }: { item: NavigationItem }) {
             href={item.href}
             onClick={closeMenu}
             aria-current={pathname === item.href ? "page" : undefined}
-            className="min-w-0 flex-1 px-4 py-2  text-base text-primary-foreground"
+            className="min-w-0 flex-1 px-4 py-2 text-base text-primary-foreground lg:text-lg"
           >
             {item.title}
           </Link>

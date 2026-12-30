@@ -4,6 +4,8 @@ import { LucideArrowUpRight, LucideMail, LucideUserRound } from "lucide-react";
 import type { Department } from "@/generated/prisma/enums";
 import { routes } from "@/config/routes";
 import { cn } from "@/lib/utils";
+import { PageHeading3 } from "@/components/shared/page-heading-3";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 
 type Props = {
   department: Department;
@@ -52,17 +54,18 @@ export function DepartmentEmployeeCard({
           </div>
 
           <div className="min-w-0 space-y-2">
-            <h3 className="font-semibold leading-snug group-hover:text-primary dark:group-hover:text-sidebar-primary">
-              {employee.name}
-            </h3>
+            <PageHeading3
+              className="leading-snug group-hover:text-primary dark:group-hover:text-sidebar-primary"
+              title={employee.name}
+            />
 
             {employee.academicTitle && (
-              <p className="text-sm text-muted-foreground">
+              <PageParagraph className="text-muted-foreground">
                 {employee.academicTitle}
-              </p>
+              </PageParagraph>
             )}
 
-            <p className="text-sm">{employee.jobTitle}</p>
+            <PageParagraph>{employee.jobTitle}</PageParagraph>
           </div>
         </div>
 

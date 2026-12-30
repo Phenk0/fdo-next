@@ -1,4 +1,5 @@
 import { PageHeading2 } from "@/components/shared/page-heading-2";
+import { PageHeading4 } from "@/components/shared/page-heading-4";
 
 const schedule = [
   {
@@ -42,8 +43,8 @@ export function DeaneryWorkingSchedule() {
             key={title}
             className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
           >
-            <h3 className="font-medium">{title}</h3>
-            <p className="text-sm text-muted-foreground sm:text-right">
+            <PageHeading4 title={title} />
+            <p className="text-sm text-muted-foreground sm:text-right sm:text-base lg:text-lg">
               {description}
             </p>
           </div>

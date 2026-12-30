@@ -91,7 +91,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-primary-foreground/20 px-4 py-4 text-center text-xs opacity-80">
-        © {currentYear} {siteConfig.name.short}
+        © 2022-{currentYear} {siteConfig.name.short}
       </div>
     </footer>
   );

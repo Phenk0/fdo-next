@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LucideArrowUpRight, type LucideIcon } from "lucide-react";
+import { PageHeading4 } from "@/components/shared/page-heading-4";
 
 export type BranchLinkItem = {
   title: string;
@@ -29,10 +30,10 @@ export function BranchLinks({ items }: Props) {
               )}
 
               <div className="min-w-0 flex-1 space-y-1">
-                <h3 className="font-semibold leading-snug">{title}</h3>
+                <PageHeading4 title={title} />
 
                 {description && (
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                  <p className="text-sm leading-relaxed text-muted-foreground lg:text-base">
                     {description}
                   </p>
                 )}

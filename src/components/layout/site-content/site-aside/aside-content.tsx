@@ -39,7 +39,7 @@ export function AsideContent() {
           Information for foreign applicants
         </AsideInternalLink>
         <hr />
-        <h3 className="text-center text-base my-2">
+        <h3 className="text-center text-base my-2 lg:text-lg">
           Презентація факультету від здобувачів освіти та випускників
         </h3>
         <VideoPlayer
@@ -48,7 +48,7 @@ export function AsideContent() {
           title="Презентація факультету від здобувачів освіти та випускників"
         />
         <hr />
-        <h3 className="text-center text-base my-2">
+        <h3 className="text-center text-base my-2 lg:text-lg">
           Запрошуємо на навчання за спеціальністю А4 11 Середня освіта Фізична
           культура
         </h3>
@@ -66,6 +66,12 @@ export function AsideContent() {
           title="Розклад занять"
         >
           Розклад занять
+        </AsideExternalLink>
+        <AsideExternalLink
+          href="http://46.201.250.252:8080/cgi-bin/classman.cgi?n=999"
+          title="Електронний журнал"
+        >
+          Електронний журнал
         </AsideExternalLink>
 
         <AsideInternalLink href={routes.discipline.guestLectures}>
@@ -94,35 +100,7 @@ export function AsideContent() {
       <AsideCard
         title="ВНУТРІШНЯ СИСТЕМА ЗАБЕЗПЕЧЕННЯ ЯКОСТІ ОСВІТИ"
         titleLink={routes.discipline.programs.index}
-      >
-        <AsideExternalLink
-          href="https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/aside%2Fquality-questionnaries%2Fquestionnaires-for-bachelors-masters.pdf?alt=media"
-          title="Анкети для ОС Бакалавр, ОС Магістр (пройти опитування)"
-        >
-          Анкети для ОС Бакалавр, ОС Магістр (пройти опитування)
-        </AsideExternalLink>
-        <AsideExternalLink
-          href="https://firebasestorage.googleapis.com/v0/b/fdo-gnpu.appspot.com/o/aside%2Fquality-questionnaries%2Fquestionnaires-for-phd.pdf?alt=media"
-          title="Анкети для ОС Доктор філософії (пройти опитування)"
-        >
-          Анкети для ОС Доктор філософії (пройти опитування)
-        </AsideExternalLink>
-        <AsideExternalLink href="#" title="Опитування НПП (пройти опитування)">
-          Опитування НПП (пройти опитування)
-        </AsideExternalLink>
-        <AsideExternalLink
-          href="https://docs.google.com/forms/d/e/1FAIpQLSd5I5La3vz_gtox3-TakLfqywpCeolvNXZJPvM1odIOdwmPYg/viewform"
-          title="Опитування  стейкхолдерів (пройти опитування)"
-        >
-          Опитування стейкхолдерів (пройти опитування)
-        </AsideExternalLink>
-        <AsideExternalLink
-          href="https://docs.google.com/forms/d/e/1FAIpQLSf8YBVHQHNn54jQulIDn3qses-_6V1uhn6R0FI5jJ8M3ICRQA/viewform?pli=1"
-          title="Опитування випускників ОПП (пройти опитування)"
-        >
-          Опитування випускників ОПП (пройти опитування)
-        </AsideExternalLink>
-      </AsideCard>
+      ></AsideCard>
 
       <AsideCard title="СТУДЕНТИ І ВИПУСКНИКИ ПРО ФАКУЛЬТЕТ">
         <AsideInternalLink href={routes.alumni.reviews}>

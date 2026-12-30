@@ -7,8 +7,10 @@ import {
   LucideUserRound,
 } from "lucide-react";
 
+import { PageHeading2 } from "@/components/shared/page-heading-2";
+import { PageHeading4 } from "@/components/shared/page-heading-4";
+import { PageParagraph } from "@/components/shared/page-paragraph";
 import { routes } from "@/config/routes";
-import { SectionHeading } from "@/components/shared/section-heading";
 
 const exploreItems = [
   {
@@ -40,7 +42,7 @@ const exploreItems = [
 export function ExploreSection() {
   return (
     <section aria-labelledby="explore-title" className="space-y-5">
-      <SectionHeading id="explore-title" title="Відкрийте для себе факультет" />
+      <PageHeading2 title="Відкрийте для себе факультет" />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {exploreItems.map(({ title, description, href, icon: Icon }) => (
@@ -55,14 +57,14 @@ export function ExploreSection() {
 
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-semibold leading-snug">{title}</h3>
+                <PageHeading4 className="leading-snug" title={title} />
 
                 <LucideArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
               </div>
 
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <PageParagraph className="leading-relaxed text-muted-foreground text-start">
                 {description}
-              </p>
+              </PageParagraph>
             </div>
           </Link>
         ))}

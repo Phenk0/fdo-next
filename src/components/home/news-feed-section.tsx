@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 
-import { routes } from "@/config/routes";
+import { Button } from "@/components/ui/button";
+import { LucideArrowRight } from "lucide-react";
+import { NewsCard } from "@/features/news/components/news-card";
+import { PageHeading2 } from "@/components/shared/page-heading-2";
 import { cn } from "@/lib/utils";
 import { getHomeNews } from "@/features/news/queries/get-home-news";
-import { NewsCard } from "@/features/news/components/news-card";
-import { Button } from "@/components/ui/button";
+import { routes } from "@/config/routes";
 import { scrollbarStyles } from "@/lib/styles/scrollbar";
-import { LucideArrowRight } from "lucide-react";
-import { SectionHeading } from "@/components/shared/section-heading";
 
 export async function NewsFeedSection() {
   const news = await getHomeNews();
@@ -18,21 +18,22 @@ export async function NewsFeedSection() {
 
   return (
     <section aria-labelledby="home-news-title" className="space-y-5">
-      <SectionHeading
+      <header
+        className="flex items-center justify-between gap-3"
         id="home-news-title"
-        title="Новини факультету"
-        action={
-          <Button
-            variant="secondary"
-            nativeButton={false}
-            render={
-              <Link href={routes.news.index}>
-                Усі новини <LucideArrowRight className="size-4" />
-              </Link>
-            }
-          />
-        }
-      />
+      >
+        <PageHeading2 title="Новини факультету" />
+
+        <Button
+          variant="secondary"
+          nativeButton={false}
+          render={
+            <Link href={routes.news.index}>
+              Усі новини <LucideArrowRight className="size-4" />
+            </Link>
+          }
+        />
+      </header>
 
       {/* Large articles: one normally, two from xl */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">

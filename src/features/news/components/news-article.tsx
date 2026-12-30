@@ -7,6 +7,7 @@ import { NewsDate } from "./news-date";
 import { NewsTags } from "./news-tags";
 import { getNewsBySlug } from "../queries/get-news-by-slug";
 import { routes } from "@/config/routes";
+import { PageHeading } from "@/components/shared/page-heading";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -28,15 +29,11 @@ export async function NewsArticle({ params }: Props) {
       />
 
       <header className="space-y-4">
-        {news.title && (
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
-            {news.title}
-          </h1>
-        )}
+        {news.title && <PageHeading title={news.title} />}
 
         <NewsDate
           date={news.createdAt}
-          className="text-sm text-muted-foreground"
+          className="text-sm text-muted-foreground lg:text-base"
         />
       </header>
 

@@ -31,7 +31,10 @@ export function NewsContent({ content }: Props) {
         switch (block.type) {
           case "paragraph":
             return (
-              <div key={index} className="leading-relaxed text-justify">
+              <div
+                key={index}
+                className="leading-relaxed text-justify lg:text-lg"
+              >
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={markdownComponents}

@@ -89,14 +89,14 @@ export function NewsCard({
       <div className="space-y-1.5">
         <NewsDate
           date={news.createdAt}
-          className="text-xs text-muted-foreground"
+          className="text-xs text-muted-foreground lg:text-sm"
         />
 
         {news.title && (
           <h3
             className={cn(
               "font-semibold leading-snug group-hover:text-primary dark:group-hover:text-sidebar-primary line-clamp-3",
-              featured ? "text-lg sm:text-xl" : "text-sm",
+              featured ? "text-lg sm:text-xl" : "text-sm lg:text-base",
             )}
             title={news.title}
           >
@@ -105,7 +105,7 @@ export function NewsCard({
         )}
 
         {featured && description && (
-          <p className="line-clamp-2 text-sm text-muted-foreground">
+          <p className="line-clamp-2 text-sm text-muted-foreground lg:text-base">
             {description}
           </p>
         )}

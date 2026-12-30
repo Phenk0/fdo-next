@@ -23,7 +23,7 @@ export function AsideExternalLink({
       rel="noopener noreferrer"
       className={cn(
         buttonVariants({ variant: "link" }),
-        "h-auto whitespace-normal py-2 text-base flex justify-between items-start text-foreground/80 hover:text-foreground",
+        "h-auto whitespace-normal py-2 text-base flex justify-between items-start text-foreground/80 lg:text-lg hover:text-foreground",
       )}
       {...props}
     >

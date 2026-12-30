@@ -77,7 +77,7 @@ export function AcademicProfiles({
             {logo}
           </div>
 
-          <span className="text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+          <span className="text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground md:text-sm">
             {label}
           </span>
         </a>

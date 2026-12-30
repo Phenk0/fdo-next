@@ -32,7 +32,7 @@ export function AsideInternalLink({
       nativeButton={false}
       disabled={isActive}
       className={cn(
-        "h-auto w-full whitespace-normal text-base py-2 justify-between",
+        "h-auto w-full whitespace-normal text-base py-2 justify-between lg:text-lg",
         isActive
           ? "underline underline-offset-4"
           : "text-foreground/80 hover:text-foreground",

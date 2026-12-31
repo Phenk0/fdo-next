@@ -9,7 +9,7 @@ export function NavigationDrawer() {
   return (
     <nav
       className={cn(
-        "h-full flex-1 overflow-y-auto bg-primary px-3 py-6",
+        "h-full font-sans flex-1 overflow-y-auto bg-primary px-3 py-6",
         drawerScrollbarStyles,
       )}
     >

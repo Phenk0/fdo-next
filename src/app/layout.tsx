@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Lora } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { cn } from "@/lib/utils";
@@ -7,14 +7,14 @@ import { scrollbarStyles } from "@/lib/styles/scrollbar";
 import "./globals.css";
 import { GoToTop } from "@/components/shared/go-to-top";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const lora = Lora({
+  variable: "--font-lora",
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
 });
 
 export const metadata: Metadata = {
@@ -31,11 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="uk"
       suppressHydrationWarning
-      className={cn(
-        geistSans.variable,
-        geistMono.variable,
-        "h-full antialiased",
-      )}
+      className={cn(inter.variable, lora.variable, "h-full antialiased")}
     >
       <body
         className={cn("min-h-full flex flex-col 4xl:bg-muted", scrollbarStyles)}
